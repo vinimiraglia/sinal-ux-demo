@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>sinal.ux · Dê ao seu agente e ao seu time o repertório de UX que realmente converte</title>
-  <meta name="description" content="Biblioteca curada de fluxos de UX, benchmarks com IC 95%, auditoria multi-tela e servidor MCP para Claude Code, Cursor e Codex." />
+  <title>sinal.ux · Insights de UX a partir das experiências reais do mercado</title>
+  <meta name="description" content="Plataforma de inteligência de UX que analisa fluxos reais do mercado (BR e Global) e gera insights acionáveis, benchmarks com IC 95%, comparações entre players e testes A/B." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -23,7 +23,6 @@
       --pill-fg: #ffffff;
       --pill-hover: #262626;
       --kbd-bg: #f5f5f4;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
       --shadow-pill: 0 2px 14px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
       --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.16);
       --ok: #059669;
@@ -50,7 +49,6 @@
       --pill-fg: #0a0a0a;
       --pill-hover: #e5e5e5;
       --kbd-bg: #1c1c1c;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
       --shadow-pill: 0 4px 20px rgba(0, 0, 0, 0.4);
       --shadow-modal: 0 24px 72px rgba(0, 0, 0, 0.65);
       --ok: #34d399;
@@ -72,7 +70,6 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; color: inherit; }
 
     /* ---- HEADER (Exact marked.dev minimal bar) ---- */
@@ -171,7 +168,6 @@
     }
     .icon-btn:hover { background: var(--bg-subtle); color: var(--ink); }
 
-    /* ---- PILL BUTTONS ---- */
     .pill-primary {
       display: inline-flex;
       align-items: center;
@@ -187,7 +183,7 @@
       font-weight: 500;
       letter-spacing: -0.01em;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease;
+      transition: background 0.15s ease;
       white-space: nowrap;
     }
     .pill-primary:hover { background: var(--pill-hover); }
@@ -206,9 +202,8 @@
       color: var(--ink);
       font-size: 13px;
       font-weight: 500;
-      letter-spacing: -0.01em;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease;
       white-space: nowrap;
     }
     .pill-secondary:hover { background: var(--bg-subtle); }
@@ -230,9 +225,9 @@
       line-height: 1;
     }
 
-    /* ---- CONTAINERS ---- */
     .container-narrow { max-width: 980px; margin: 0 auto; padding: 0 24px; }
     .container-wide { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--font-mono); }
 
     /* ---- HERO (Exact marked.dev centered editorial hero) ---- */
     .hero {
@@ -247,10 +242,9 @@
       font-weight: 500;
       letter-spacing: -0.045em;
       line-height: 1.06;
-      color: var(--ink);
     }
     .hero-search-wrap {
-      max-width: 470px;
+      max-width: 490px;
       margin: 0 auto 24px;
       position: relative;
       display: flex;
@@ -266,31 +260,15 @@
       box-shadow: var(--shadow-pill);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease;
     }
     .hero-search::placeholder { color: var(--ink-3); }
     .hero-search:focus { border-color: var(--ink); }
-    .hero-search-icon {
-      position: absolute;
-      left: 16px;
-      color: var(--ink-3);
-      pointer-events: none;
-      display: flex;
-    }
-    .hero-search-kbd {
-      position: absolute;
-      right: 13px;
-      pointer-events: none;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .hero-search-icon { position: absolute; left: 16px; color: var(--ink-3); pointer-events: none; display: flex; }
+    .hero-search-kbd { position: absolute; right: 13px; pointer-events: none; }
+    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
-    /* ---- GALLERY GRID (Exact marked.dev/explore visual-first tiles) ---- */
+    /* ---- VISUAL GALLERY GRID (Exact marked.dev/explore rhythm) ---- */
     .ref-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -305,7 +283,6 @@
       flex-direction: column;
       gap: 10px;
       cursor: pointer;
-      group: true;
     }
     .ref-stage {
       position: relative;
@@ -325,46 +302,18 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
     }
     .ref-stage.stage-light { background: #f3f3f1; }
-    .ref-stage.stage-dark { background: #111214; border-color: rgba(255,255,255,0.08); }
     .ref-stage.stage-warm { background: #f6f4ef; }
+    .ref-stage.stage-dark { background: #111214; border-color: rgba(255,255,255,0.08); }
     .ref-stage.stage-ink { background: #0c0d10; border-color: rgba(255,255,255,0.08); }
-
-    .ref-save-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 9999px;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      background: rgba(255, 255, 255, 0.92);
-      color: #0a0a0a;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      opacity: 0;
-      transform: translateY(-2px);
-      transition: opacity 0.15s ease, transform 0.15s ease;
-      z-index: 3;
-    }
-    .ref-card:hover .ref-save-btn, .ref-save-btn.saved {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .ref-save-btn.saved {
-      background: #0a0a0a;
-      color: #ffffff;
-      border-color: #0a0a0a;
-    }
 
     .ref-badge-tl {
       position: absolute;
       top: 10px;
       left: 10px;
       height: 24px;
-      padding: 0 8px;
+      padding: 0 9px;
       border-radius: 9999px;
-      background: rgba(10, 10, 10, 0.72);
+      background: rgba(10, 10, 10, 0.74);
       backdrop-filter: blur(8px);
       color: #ffffff;
       font-size: 11px;
@@ -376,7 +325,47 @@
       transition: opacity 0.15s ease;
       z-index: 3;
     }
-    .ref-card:hover .ref-badge-tl { opacity: 1; }
+    .ref-badge-tr {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0a0a0a;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      z-index: 3;
+    }
+    .ref-badge-tr.danger { background: #dc2626; color: #ffffff; border-color: #dc2626; opacity: 1; }
+    .ref-card:hover .ref-badge-tl, .ref-card:hover .ref-badge-tr { opacity: 1; }
+
+    .flow-scrubber {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .ref-card:hover .flow-scrubber, .ref-card.playing .flow-scrubber { opacity: 1; }
+    .flow-seg { height: 2.5px; border-radius: 99px; background: rgba(128, 128, 128, 0.28); overflow: hidden; }
+    .flow-seg-fill { height: 100%; width: 0%; background: currentColor; transition: width 0.22s ease; }
+    .flow-seg.done .flow-seg-fill, .flow-seg.active .flow-seg-fill { width: 100%; }
+    .stage-light .flow-scrubber, .stage-warm .flow-scrubber { color: #0a0a0a; }
+    .stage-dark .flow-scrubber, .stage-ink .flow-scrubber { color: #ffffff; }
 
     .ref-caption {
       font-size: 13px;
@@ -397,9 +386,7 @@
       color: var(--ink-3);
       margin-top: -4px;
     }
-    .mono { font-family: var(--font-mono); }
 
-    /* ---- HIGH-CRAFT MINI UI COMPOSITIONS INSIDE GALLERY TILES ---- */
     .ui-shot {
       width: 100%;
       max-width: 248px;
@@ -410,480 +397,96 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ref-card:hover .ui-shot { transform: scale(1.025); }
-    .ui-white {
-      background: #ffffff;
-      color: #111111;
-      border: 1px solid rgba(0,0,0,0.07);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
-    }
-    .ui-dark {
-      background: #18191c;
-      color: #f4f4f5;
-      border: 1px solid rgba(255,255,255,0.09);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
-    }
+    .ui-white { background: #ffffff; color: #111111; border: 1px solid rgba(0,0,0,0.07); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+    .ui-dark { background: #18191c; color: #f4f4f5; border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 12px 28px rgba(0,0,0,0.45); }
+    .shot-step-fade { animation: shotFade 0.22s ease; }
+    @keyframes shotFade { from { opacity: 0.45; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* ---- EDITORIAL SECTIONS (Exact marked.dev landing rhythm) ---- */
-    .section {
-      padding: 88px 0;
-      border-top: 1px solid var(--line);
-    }
-    .section-head {
-      max-width: 640px;
-      margin-bottom: 44px;
-    }
-    .section-head.center {
-      margin: 0 auto 44px;
-      text-align: center;
-    }
-    .section-title {
-      margin: 0 0 10px;
-      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
-      font-weight: 500;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
-    }
-    .section-sub {
-      margin: 0;
-      font-size: 15px;
-      color: var(--ink-2);
-      line-height: 1.55;
-    }
+    /* ---- EDITORIAL SECTIONS ---- */
+    .section { padding: 84px 0; border-top: 1px solid var(--line); }
+    .section-head { max-width: 660px; margin-bottom: 42px; }
+    .section-head.center { margin: 0 auto 42px; text-align: center; }
+    .section-title { margin: 0 0 10px; font-size: clamp(1.65rem, 3.2vw, 2.35rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.12; }
+    .section-sub { margin: 0; font-size: 15px; color: var(--ink-2); line-height: 1.55; }
 
-    .feature-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 36px 32px;
-    }
+    .feature-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
     @media (max-width: 820px) { .feature-list { grid-template-columns: 1fr; gap: 28px; } }
-    .feature-item h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-    }
-    .feature-item p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-2);
-      line-height: 1.55;
-    }
+    .feature-item h3 { margin: 0 0 6px; font-size: 15px; font-weight: 500; letter-spacing: -0.015em; }
+    .feature-item p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
 
-    /* ---- BROWSE BY CATEGORY TABS (Exact marked.dev "Browse by what moves") ---- */
-    .cat-tabs {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 24px;
-      scrollbar-width: none;
-    }
+    .cat-tabs { display: flex; align-items: center; gap: 20px; overflow-x: auto; border-bottom: 1px solid var(--line); margin-bottom: 24px; scrollbar-width: none; }
     .cat-tabs::-webkit-scrollbar { display: none; }
-    .cat-tab {
-      position: relative;
-      background: none;
-      border: 0;
-      padding: 10px 0 12px;
-      font-size: 14px;
-      font-weight: 450;
-      color: var(--ink-3);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.15s ease;
-    }
+    .cat-tab { position: relative; background: none; border: 0; padding: 10px 0 12px; font-size: 14px; font-weight: 450; color: var(--ink-3); cursor: pointer; white-space: nowrap; transition: color 0.15s ease; }
     .cat-tab:hover { color: var(--ink); }
     .cat-tab.active { color: var(--ink); font-weight: 500; }
-    .cat-tab.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 1.5px;
-      background: var(--ink);
-    }
+    .cat-tab.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--ink); }
 
-    /* ---- AGENT COMPOSER (Exact marked.dev "Ask for a screen. Get it in your taste.") ---- */
-    .agent-pills {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .agent-pill {
-      height: 32px;
-      padding: 0 13px;
-      border-radius: 9999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .agent-pill.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-    .composer-box {
-      max-width: 720px;
-      margin: 0 auto;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      box-shadow: var(--shadow-pill);
-      overflow: hidden;
-    }
-    .composer-top {
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .composer-input {
-      flex: 1;
-      border: 0;
-      background: transparent;
-      font-size: 15px;
-      outline: none;
-      min-width: 0;
-    }
+    /* ---- LIVE INSIGHT GENERATOR COMPOSER ---- */
+    .agent-pills { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .agent-pill { height: 32px; padding: 0 13px; border-radius: 9999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s ease; }
+    .agent-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .composer-box { max-width: 760px; margin: 0 auto; border-radius: var(--radius-lg); border: 1px solid var(--line-strong); background: var(--surface); box-shadow: var(--shadow-pill); overflow: hidden; }
+    .composer-top { padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+    .composer-input { flex: 1; border: 0; background: transparent; font-size: 15px; outline: none; min-width: 0; }
     .composer-input::placeholder { color: var(--ink-3); }
-    .composer-status {
-      padding: 14px 20px;
-      border-top: 1px solid var(--line);
-      background: var(--bg-subtle);
-      font-size: 13px;
-    }
+    .composer-status { padding: 16px 20px; border-top: 1px solid var(--line); background: var(--bg-subtle); font-size: 13px; }
 
-    /* ---- EXPLORE TOOLBAR (Exact marked.dev/explore) ---- */
-    .explore-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 20px 0 16px;
-      flex-wrap: wrap;
-    }
-    .explore-search-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 240px;
-      max-width: 560px;
-    }
-    .explore-input-wrap {
-      position: relative;
-      flex: 1;
-      display: flex;
-      align-items: center;
-    }
-    .explore-input {
-      width: 100%;
-      height: 38px;
-      padding: 0 38px 0 34px;
-      border-radius: 9999px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      font-size: 13.5px;
-      outline: none;
-    }
+    /* ---- EXPLORE TOOLBAR ---- */
+    .explore-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 16px; flex-wrap: wrap; }
+    .explore-search-group { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; max-width: 580px; }
+    .explore-input-wrap { position: relative; flex: 1; display: flex; align-items: center; }
+    .explore-input { width: 100%; height: 38px; padding: 0 38px 0 34px; border-radius: 9999px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 13.5px; outline: none; }
     .explore-input:focus { border-color: var(--ink); }
-
-    .filter-drawer {
-      padding: 14px 0 18px;
-      margin-bottom: 16px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .chip-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .chip {
-      height: 28px;
-      padding: 0 11px;
-      border-radius: 9999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
+    .filter-drawer { padding: 14px 0 18px; margin-bottom: 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+    .chip-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip { height: 28px; padding: 0 11px; border-radius: 9999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 12px; cursor: pointer; transition: all 0.14s ease; }
     .chip:hover { border-color: var(--line-strong); color: var(--ink); }
     .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
-    /* ---- LIGHTBOX MODAL (Clean gallery inspection) ---- */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-sheet {
-      width: 100%;
-      max-width: 1020px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line-strong);
-      background: var(--bg);
-      box-shadow: var(--shadow-modal);
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-    }
+    /* ---- LIGHTBOX MODAL ---- */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal-sheet { width: 100%; max-width: 1020px; max-height: 90vh; overflow-y: auto; border-radius: var(--radius-lg); border: 1px solid var(--line-strong); background: var(--bg); box-shadow: var(--shadow-modal); display: grid; grid-template-columns: 1.05fr 1fr; }
     @media (max-width: 820px) { .modal-sheet { grid-template-columns: 1fr; } }
-
-    .modal-visual {
-      padding: 28px;
-      background: var(--bg-subtle);
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      position: relative;
-    }
+    .modal-visual { padding: 28px; background: var(--bg-subtle); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
     @media (max-width: 820px) { .modal-visual { border-right: 0; border-bottom: 1px solid var(--line); } }
-    .modal-body {
-      padding: 24px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .pin-marker {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      border: 2px solid #ffffff;
-      background: #0a0a0a;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
-      transition: transform 0.15s ease;
-    }
+    .modal-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .pin-marker { position: absolute; width: 24px; height: 24px; border-radius: 9999px; border: 2px solid #ffffff; background: #0a0a0a; color: #ffffff; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: pointer; transform: translate(-50%, -50%); box-shadow: 0 3px 10px rgba(0,0,0,0.28); transition: transform 0.15s ease; }
     .pin-marker:hover, .pin-marker.active { transform: translate(-50%, -50%) scale(1.18); }
     .pin-marker.dark { background: #dc2626; }
 
-    /* ---- CLEAN SWISS TABLES & BARS (Radar / Audit / MCP) ---- */
-    .swiss-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .swiss-table th {
-      text-align: left;
-      padding: 10px 12px;
-      font-weight: 500;
-      color: var(--ink-3);
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
-    }
-    .swiss-table td {
-      padding: 12px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-    .bar-bg {
-      width: 100%;
-      height: 5px;
-      border-radius: 9999px;
-      background: var(--bg-hover);
-      overflow: hidden;
-    }
-    .bar-fg {
-      height: 100%;
-      border-radius: 9999px;
-      background: var(--ink);
-    }
-
-    /* ---- FAQ ACCORDION ---- */
-    .faq-item {
-      border-bottom: 1px solid var(--line);
-    }
-    .faq-q {
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: 0;
-      padding: 18px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .faq-a {
-      padding: 0 0 18px;
-      font-size: 14px;
-      color: var(--ink-2);
-      line-height: 1.6;
-      max-width: 680px;
-    }
-
-    /* ---- FOOTER (Exact marked.dev clean 4-col footer) ---- */
-    .footer {
-      border-top: 1px solid var(--line);
-      padding: 56px 0 48px;
-      margin-top: 64px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.6fr repeat(3, 1fr);
-      gap: 32px;
-    }
-    @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-    .footer h4 {
-      margin: 0 0 12px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink-3);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .footer li button, .footer li a {
-      background: none;
-      border: 0;
-      padding: 0;
-      font-size: 13.5px;
-      color: var(--ink-2);
-      cursor: pointer;
-    }
-    .footer li button:hover, .footer li a:hover { color: var(--ink); }
-
-    /* ---- CODE BLOCK (MCP) ---- */
-    .code-shell {
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line-strong);
-      background: var(--bg-subtle);
-      overflow: hidden;
-    }
-    .code-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-2);
-    }
-    .code-pre {
-      margin: 0;
-      padding: 16px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      overflow-x: auto;
-      line-height: 1.6;
-    }
-
-    /* ---- TOAST ---- */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 80;
-      padding: 9px 16px;
-      border-radius: 9999px;
-      background: var(--ink);
-      color: var(--bg);
-      font-size: 13px;
-      font-weight: 500;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
-
+    /* ---- SWISS TABLES & BARS ---- */
+    .swiss-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .swiss-table th { text-align: left; padding: 10px 12px; font-weight: 500; color: var(--ink-3); border-bottom: 1px solid var(--line); font-size: 12px; }
+    .swiss-table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .bar-bg { width: 100%; height: 5px; border-radius: 9999px; background: var(--bg-hover); overflow: hidden; }
+    .bar-fg { height: 100%; border-radius: 9999px; background: var(--ink); }
     .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: start; }
     @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
     .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     @media (max-width: 720px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  
-    .flow-scrubber {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 10px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-      z-index: 4;
-      pointer-events: none;
-    }
-    .ref-card:hover .flow-scrubber, .ref-card.playing .flow-scrubber { opacity: 1; }
-    .flow-seg {
-      height: 2.5px;
-      border-radius: 99px;
-      background: rgba(128, 128, 128, 0.28);
-      overflow: hidden;
-    }
-    .flow-seg-fill {
-      height: 100%;
-      width: 0%;
-      background: currentColor;
-      transition: width 0.22s ease;
-    }
-    .flow-seg.done .flow-seg-fill, .flow-seg.active .flow-seg-fill { width: 100%; }
-    .stage-light .flow-scrubber, .stage-warm .flow-scrubber { color: #0a0a0a; }
-    .stage-dark .flow-scrubber, .stage-ink .flow-scrubber { color: #ffffff; }
-    .shot-step-fade { animation: shotFade 0.22s ease; }
-    @keyframes shotFade { from { opacity: 0.45; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
-    .save-modal-card {
-      width: 100%;
-      max-width: 520px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line-strong);
-      background: var(--bg);
-      box-shadow: var(--shadow-modal);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .media-preview {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 10px;
-    }
 
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q { width: 100%; text-align: left; background: none; border: 0; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 500; cursor: pointer; }
+    .faq-a { padding: 0 0 18px; font-size: 14px; color: var(--ink-2); line-height: 1.6; max-width: 680px; }
+
+    .footer { border-top: 1px solid var(--line); padding: 56px 0 48px; margin-top: 64px; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
+    @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    .footer h4 { margin: 0 0 12px; font-size: 12px; font-weight: 500; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; }
+    .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .footer li button { background: none; border: 0; padding: 0; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+    .footer li button:hover { color: var(--ink); }
+
+    .code-shell { border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: var(--bg-subtle); overflow: hidden; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+    .code-pre { margin: 0; padding: 16px; font-family: var(--font-mono); font-size: 12.5px; overflow-x: auto; line-height: 1.6; }
+
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 80; padding: 9px 16px; border-radius: 9999px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,0.22); opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
   </style>
 </head>
 <body>
-  <!-- Minimalist marked.dev Header -->
+  <!-- Minimalist marked.dev Header — 100% Market UX Intelligence -->
   <header class="header">
     <div class="header-inner">
       <div class="header-left">
@@ -892,16 +495,15 @@
           <span>sinal.ux</span>
         </button>
         <nav class="nav" aria-label="Principal">
-          <button class="nav-link" data-page="explore">Explorar</button>
-          <button class="nav-link" data-page="collections">Coleções</button>
-          <button class="nav-link" data-page="mcp">MCP</button>
+          <button class="nav-link" data-page="explore">Insights</button>
           <button class="nav-link" data-page="radar">Radar</button>
+          <button class="nav-link" data-page="compare">Comparar</button>
+          <button class="nav-link" data-page="mcp">MCP</button>
         </nav>
       </div>
       <div class="header-right">
         <button class="icon-btn" id="theme-btn" title="Alternar tema claro/escuro">◐</button>
-        <button class="pill-secondary" id="open-save-ref" title="Salvar referência (atalho N)">+ Salvar ref</button>
-        <button class="pill-primary" data-page="audit">Auditar tela</button>
+        <button class="pill-primary" data-page="audit">Auditar produto</button>
       </div>
     </div>
   </header>
@@ -911,24 +513,21 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // =========================================================================
-    // 1. RUBRICS (WEIGHTS + NUMERIC BOUNDS + A/B EXPERIMENTS) & BENCHMARKS
-    // =========================================================================
     const JOURNEYS = ['Cancel Flow', 'Paywall', 'Transferência / Pix', 'Filtros & Busca', 'Onboarding & KYC', 'Checkout'];
 
     const RUBRICS = {
       'Cancel Flow': [
-        { key: 'has_exit_survey', label: 'Pesquisa de saída (1 toque)', type: 'boolean', weight: 1.4, benchKey: 'desconto', ab: { h: 'Coletar motivo em 1 toque roteia a oferta certa (preço → desconto, uso baixo → pausa).', v: 'Lista de 4–5 motivos em 1 toque no Passo 1 disparando oferta condicional.', m: 'Save Rate', g: 'Conclusão da pesquisa ≥ 70%' } },
-        { key: 'has_pause_option', label: 'Opção de pausa temporária', type: 'boolean', weight: 1.5, benchKey: 'pausa', ab: { h: 'Usuários sazonais aceitam pausar 30–60 dias mantendo pagamento ativo.', v: 'Cartão "Pausar por 60 dias" com data exata de retomada.', m: 'Retenção líquida 60d', g: 'Chargeback pós-retomada < 0.3%' } },
-        { key: 'has_downgrade_option', label: 'Alternativa de downgrade', type: 'boolean', weight: 1.1, ab: { h: 'Plano free retém usuários sensíveis a preço no ecossistema.', v: 'Ação secundária "Mudar para plano básico mantendo histórico".', m: 'MAU retido', g: 'Canibalização < 4%' } },
-        { key: 'shows_retained_value', label: 'Lembrete concreto de valor acumulado', type: 'boolean', weight: 1.2, ab: { h: 'Exibir progresso real acumulado ativa aversão à perda sem manipulação.', v: 'Resumo dinâmico ("142 playlists", "45 dias de ofensiva") acima da confirmação.', m: 'Save Rate na revisão', g: 'Zero aumento em reclamações' } },
+        { key: 'has_exit_survey', label: 'Pesquisa de saída (1 toque)', type: 'boolean', weight: 1.4, benchKey: 'desconto', ab: { h: 'Coletar o motivo em 1 toque roteia a oferta certa (preço → desconto, uso baixo → pausa).', v: 'Lista de 4–5 motivos em 1 toque no Passo 1 disparando oferta condicional.', m: 'Save Rate', g: 'Conclusão da pesquisa ≥ 70%' } },
+        { key: 'has_pause_option', label: 'Opção de pausa temporária', type: 'boolean', weight: 1.5, benchKey: 'pausa', ab: { h: 'Usuários sazonais aceitam pausar 30–60 dias mantendo o método de pagamento ativo.', v: 'Cartão "Pausar por 60 dias" com data exata de retomada.', m: 'Retenção líquida 60d', g: 'Chargeback pós-retomada < 0.3%' } },
+        { key: 'has_downgrade_option', label: 'Alternativa de downgrade', type: 'boolean', weight: 1.1, ab: { h: 'Plano gratuito/enxuto retém usuários sensíveis a preço no ecossistema.', v: 'Ação secundária "Mudar para plano básico mantendo histórico".', m: 'MAU retido', g: 'Canibalização < 4%' } },
+        { key: 'shows_retained_value', label: 'Lembrete concreto de valor acumulado', type: 'boolean', weight: 1.2, ab: { h: 'Mostrar progresso real acumulado ativa aversão à perda sem manipulação.', v: 'Resumo dinâmico ("142 playlists", "45 dias de ofensiva") acima da confirmação.', m: 'Save Rate na revisão', g: 'Zero aumento em tickets' } },
         { key: 'easy_exit_under_4_steps', label: 'Saída concluída em até 3–4 passos', type: 'boolean', weight: 1.3 },
         { key: 'steps_to_cancel', label: 'Passos até cancelar', type: 'number', unit: 'telas', idealMax: 4, weight: 1.2 },
         { key: 'dark_pattern_confirmshaming', label: 'Dark pattern: Confirmshaming', type: 'boolean', isDarkPattern: true, weight: 2.0, ab: { h: 'Remover copy culposa ("Prefiro perder tudo") melhora NPS e win-back.', v: 'Trocar por rótulo neutro ("Continuar cancelamento").', m: 'NPS pós-saída', g: 'Reviews 1★' } },
         { key: 'dark_pattern_hidden_cancel', label: 'Dark pattern: Cancelamento oculto / fricção forçada', type: 'boolean', isDarkPattern: true, weight: 2.2 }
       ],
       Paywall: [
-        { key: 'has_trial_timeline', label: 'Timeline visual transparente do Trial', type: 'boolean', weight: 1.6, benchKey: 'timeline', ab: { h: 'Explicitar "Hoje R$ 0 → Dia 5 lembrete → Dia 7 cobrança" remove o medo de esquecer.', v: 'Timeline vertical de 3 marcos com promessa de notificação 48h antes.', m: 'Trial Start Rate', g: 'Conversão Trial → Pago' } },
+        { key: 'has_trial_timeline', label: 'Timeline visual transparente do Trial', type: 'boolean', weight: 1.6, benchKey: 'timeline', ab: { h: 'Explicitar "Hoje R$ 0 → Dia 5 lembrete → Dia 7 cobrança" elimina medo de esquecer.', v: 'Timeline vertical de 3 marcos com promessa de notificação 48h antes.', m: 'Trial Start Rate', g: 'Conversão Trial → Pago' } },
         { key: 'annual_preselected', label: 'Plano anual ancorado / pré-selecionado', type: 'boolean', weight: 1.4, benchKey: 'anual', ab: { h: 'Pré-selecionar anual com economia real aumenta LTV.', v: 'Anual marcado por padrão com badge percentual real.', m: 'LTV 12 meses', g: 'Conversão geral' } },
         { key: 'shows_monthly_breakdown', label: 'Decomposição do anual em preço/mês', type: 'boolean', weight: 1.3, benchKey: 'anual', ab: { h: 'Equivalente mensal reduz choque de preço mantendo transparência.', v: '"R$ 19,90/mês" em destaque + "cobrado R$ 238,80/ano".', m: 'Mix anual (%)', g: 'Reembolsos em 48h' } },
         { key: 'post_onboarding_trigger', label: 'Exibição contextual após valor inicial', type: 'boolean', weight: 1.2 },
@@ -982,17 +581,14 @@
       { journey: 'Checkout', metricLabel: 'Queda de abandono revelando frete antes do login', value: 35, unit: '% menos abandono', source: 'Baymard Institute · Checkout', year: 2025 }
     ];
 
-    // =========================================================================
-    // 2. CURATED UX REFERENCES (HAND-CRAFTED VISUAL UI SHOTS LIKE MARKED.DEV)
-    // =========================================================================
-    const REFS = [
+    const MARKET_CASES = [
       {
         id: 'spotify-cancel', player: 'Spotify', region: 'Global', platform: 'iOS', journey: 'Cancel Flow', market: 'Apps de Assinatura',
-        steps: 3, avgTime: '18s', stage: 'stage-dark', shotType: 'spotify_cancel',
-        caption: 'Folha escura de cancelamento pergunta o motivo em 1 toque e oferece pausa de 60 dias preservando playlists.',
+        sample: '393 fluxos', metricBadge: '+31% save', steps: 3, avgTime: '18s', stage: 'stage-dark', shotType: 'spotify_cancel',
+        insight: 'Pesquisa de saída em 1 toque + pausa de 60 dias preservando playlists recuperam até 31% dos cancelamentos sem destruir NPS.',
         strength: 'Saída limpa em 3 passos lembrando o valor real acumulado sem linguagem culposa.',
         watchout: 'No iOS redireciona assinantes web para o navegador externo.',
-        ocrText: 'Por que voce quer cancelar? Pesquisa motivo. Pausar por 60 dias mantendo 142 playlists salvas.',
+        abTakeaway: 'Testar cartão de Pausa (30/60d) condicionado ao motivo "pouco uso" antes da confirmação final.',
         attributes: { has_exit_survey: true, has_pause_option: true, has_downgrade_option: false, shows_retained_value: true, easy_exit_under_4_steps: true, steps_to_cancel: 3, dark_pattern_confirmshaming: false, dark_pattern_hidden_cancel: false },
         darkPatterns: [],
         pins: [
@@ -1003,41 +599,41 @@
       },
       {
         id: 'blinkist-paywall', player: 'Blinkist', region: 'Global', platform: 'iOS', journey: 'Paywall', market: 'Apps de Assinatura',
-        steps: 2, avgTime: '14s', stage: 'stage-light', shotType: 'blinkist_paywall',
-        caption: 'Timeline vertical do trial ("Hoje R$ 0 → Dia 5 lembrete → Dia 7 cobrança") elimina o medo de esquecer de cancelar.',
-        strength: 'Referência global de transparência (+29% start trial segundo Mobbin Research).',
+        sample: '2.995 telas', metricBadge: '+29% trial', steps: 2, avgTime: '14s', stage: 'stage-light', shotType: 'blinkist_paywall',
+        insight: 'Timeline vertical do trial ("Hoje R$ 0 → Dia 5 lembrete → Dia 7 cobrança") elimina a ansiedade de esquecer de cancelar e eleva start trial em +29%.',
+        strength: 'Referência global de transparência de trial + decomposição mensal do plano anual.',
         watchout: 'Exige permissão de push para cumprir o lembrete do Dia 5.',
-        ocrText: 'Como funciona seu trial: Hoje R$ 0, Dia 5 lembrete, Dia 7 cobranca. Anual R$ 19,90 por mes 2 planos.',
+        abTakeaway: 'Substituir lista genérica de benefícios por timeline de 3 marcos com promessa de alerta 48h antes.',
         attributes: { has_trial_timeline: true, annual_preselected: true, shows_monthly_breakdown: true, post_onboarding_trigger: true, close_btn_visible: true, plan_count: 2, dark_pattern_hidden_close: false },
         darkPatterns: [],
         pins: [
-          { id: 'bl1', n: 1, label: 'Botão X visível', detail: 'Saída imediata no segundo 0 protege nota na loja.', cat: 'WINNING', x: 82, y: 18 },
+          { id: 'bl1', n: 1, label: 'Botão X imediato', detail: 'Saída no segundo 0 protege nota na App Store.', cat: 'WINNING', x: 82, y: 18 },
           { id: 'bl2', n: 2, label: 'Timeline 3 marcos', detail: 'Promessa explícita de notificação 48h antes.', cat: 'WINNING', x: 46, y: 48 },
-          { id: 'bl3', n: 3, label: 'Anual decomposto/mês', detail: 'Ancora economia real com valor mensal claro.', cat: 'WINNING', x: 50, y: 78 }
+          { id: 'bl3', n: 3, label: 'Anual decomposto/mês', detail: '68% optam pelo anual quando o preço mensal é explícito.', cat: 'WINNING', x: 50, y: 78 }
         ]
       },
       {
         id: 'nubank-pix', player: 'Nubank', region: 'Brasil', platform: 'iOS', journey: 'Transferência / Pix', market: 'Bancos & Fintechs',
-        steps: 4, avgTime: '11s', stage: 'stage-light', shotType: 'nubank_pix',
-        caption: 'Tela "Valor Primeiro" abre direto no teclado numérico com saldo disponível inline e smart clipboard para chave Pix.',
+        sample: '148 fluxos', metricBadge: '11,4s Pix', steps: 4, avgTime: '11s', stage: 'stage-light', shotType: 'nubank_pix',
+        insight: 'Iniciar no teclado numérico com saldo inline ("Valor Primeiro") + smart clipboard corta o tempo médio de envio em 38%.',
         strength: 'Conclui em 11s com detecção automática de chave e alerta para destinatário inédito.',
         watchout: 'Alerta anti-golpe pode dar mais destaque visual ao banco de destino.',
-        ocrText: 'Qual e o valor da transferencia? Saldo disponivel R$ 2.410. Smart clipboard chave auto. Primeiro pix alerta. FaceID 4 passos.',
+        abTakeaway: 'Abrir fluxo Pix direto no input R$ 0,00 com saldo disponível visível na mesma dobra.',
         attributes: { value_first_order: true, auto_key_detection: true, clipboard_smart_paste: true, balance_visible_inline: true, anti_scam_warning: true, biometric_confirm: true, steps_to_transfer: 4 },
         darkPatterns: [],
         pins: [
           { id: 'nu1', n: 1, label: 'Valor + Saldo inline', detail: 'Evita voltar à home para conferir saldo.', cat: 'WINNING', x: 42, y: 34 },
-          { id: 'nu2', n: 2, label: 'Smart Clipboard', detail: 'Sugere chave copiada em 1 toque.', cat: 'WINNING', x: 50, y: 58 },
+          { id: 'nu2', n: 2, label: 'Smart Clipboard', detail: 'Detecta chave copiada em 1 toque.', cat: 'WINNING', x: 50, y: 58 },
           { id: 'nu3', n: 3, label: 'Confirmação FaceID', detail: 'Biometria nativa acelera fechamento seguro.', cat: 'WINNING', x: 76, y: 78 }
         ]
       },
       {
         id: 'airbnb-filters', player: 'Airbnb', region: 'Global', platform: 'iOS', journey: 'Filtros & Busca', market: 'E-commerce',
-        steps: 2, avgTime: '12s', stage: 'stage-warm', shotType: 'airbnb_filters',
-        caption: 'Drawer de filtros combina histograma de distribuição de preço com CTA ao vivo ("Ver 84 lugares") evitando zero resultados.',
-        strength: 'Mostra densidade real de oferta antes de soltar o slider.',
+        sample: '420 fluxos', metricBadge: '-28% saída', steps: 2, avgTime: '12s', stage: 'stage-warm', shotType: 'airbnb_filters',
+        insight: 'Combinar histograma de distribuição de preço com CTA ao vivo ("Ver 84 lugares") reduz abandono de busca em 28% e zera telas vazias.',
+        strength: 'Mostra densidade real de oferta antes de o usuário soltar o slider.',
         watchout: 'Muitas categorias no carrossel exigem rolagem lateral.',
-        ocrText: 'Histograma de faixa de preco. Chips rapidos. Ver 84 resultados ao vivo. Limpar filtros ativos evita vazio.',
+        abTakeaway: 'Atualizar o botão de aplicar filtro em tempo real com a contagem exata de resultados.',
         attributes: { quick_chips_visible: true, live_result_count_cta: true, has_price_histogram: true, removable_active_chips: true, zero_results_guard: true },
         darkPatterns: [],
         pins: [
@@ -1047,11 +643,11 @@
       },
       {
         id: 'duolingo-cancel', player: 'Duolingo', region: 'Global', platform: 'iOS', journey: 'Cancel Flow', market: 'Apps de Assinatura',
-        steps: 3, avgTime: '16s', stage: 'stage-light', shotType: 'duolingo_cancel',
-        caption: 'Cartão de retenção exibe dias reais de ofensiva acumulada e oferece pausa ou downgrade gratuito sem culpa.',
-        strength: 'Alta taxa de preservação de conta ativa no plano free.',
+        sample: '393 fluxos', metricBadge: '18% pausa', steps: 3, avgTime: '16s', stage: 'stage-light', shotType: 'duolingo_cancel',
+        insight: 'Exibir dias reais de ofensiva acumulada antes do cancelamento retém usuários sem recorrer a confirmshaming e mantém conta ativa no plano Free.',
+        strength: 'Alta preservação de MAU via downgrade 1-toque para o tier gratuito.',
         watchout: 'Pausa nem sempre aparece em planos familiares.',
-        ocrText: 'Pesquisa motivo. Sua ofensiva de 45 dias fica salva. Pausar assinatura ou mudar para plano free.',
+        abTakeaway: 'Renderizar métrica real de progresso do usuário no cabeçalho da revisão de cancelamento.',
         attributes: { has_exit_survey: true, has_pause_option: true, has_downgrade_option: true, shows_retained_value: true, easy_exit_under_4_steps: true, steps_to_cancel: 3, dark_pattern_confirmshaming: false, dark_pattern_hidden_cancel: false },
         darkPatterns: [],
         pins: [
@@ -1061,11 +657,11 @@
       },
       {
         id: 'shoppay-checkout', player: 'Shop Pay', region: 'Global', platform: 'iOS', journey: 'Checkout', market: 'E-commerce',
-        steps: 2, avgTime: '9s', stage: 'stage-ink', shotType: 'shoppay_checkout',
-        caption: 'Checkout expresso revela data exata de entrega antes do login, usa código OTP sem senha e mantém cupom colapsado.',
-        strength: 'Referência global de conversão mobile em 2 toques.',
+        sample: '510 fluxos', metricBadge: '-35% aband.', steps: 2, avgTime: '9s', stage: 'stage-ink', shotType: 'shoppay_checkout',
+        insight: 'Revelar data exata de entrega antes do login + autenticação via OTP sem senha + cupom colapsado derrubam abandono de checkout em 35%.',
+        strength: 'Referência global de fechamento mobile em 2 toques (9 segundos).',
         watchout: 'Menor penetração de Pix nativo fora do ecossistema BR.',
-        ocrText: 'Chega amanha frete gratis antes do login. Guest OTP SMS sem senha. Cupom colapsado. 1-click 2 passos.',
+        abTakeaway: 'Trocar criação obrigatória de senha por código OTP e esconder campo de cupom atrás de link discreto.',
         attributes: { delivery_date_before_login: true, pix_one_tap: true, guest_or_otp_checkout: true, collapsed_coupon_field: true, steps_count: 2, dark_pattern_surprise_fees: false },
         darkPatterns: [],
         pins: [
@@ -1075,290 +671,72 @@
       },
       {
         id: 'linear-cancel', player: 'Linear', region: 'Global', platform: 'Web', journey: 'Cancel Flow', market: 'SaaS & Produtividade',
-        steps: 2, avgTime: '11s', stage: 'stage-dark', shotType: 'linear_cancel',
-        caption: 'Painel minimalista de billing permite downgrade para Free em 2 cliques mantendo todas as issues e histórico intactos.',
-        strength: 'Transparência radical que maximiza reativação futura do time.',
+        sample: '393 fluxos', metricBadge: '2 passos', steps: 2, avgTime: '11s', stage: 'stage-dark', shotType: 'linear_cancel',
+        insight: 'Em SaaS B2B, downgrade para Free em 2 cliques mantendo histórico de issues gera confiança e dobra a taxa orgânica de reativação (win-back).',
+        strength: 'Transparência radical sem fricção punitiva.',
         watchout: 'Não oferece pausa temporária para times sazonais.',
-        ocrText: 'Mudar para plano free em 2 passos mantendo projetos e historico.',
+        abTakeaway: 'Oferecer downgrade self-serve em ≤ 3 passos garantindo preservação de dados históricos.',
         attributes: { has_exit_survey: false, has_pause_option: false, has_downgrade_option: true, shows_retained_value: true, easy_exit_under_4_steps: true, steps_to_cancel: 2, dark_pattern_confirmshaming: false, dark_pattern_hidden_cancel: false },
         darkPatterns: [],
         pins: [{ id: 'li1', n: 1, label: 'Downgrade 2 passos', detail: 'Zero atrito punitivo no SaaS B2B.', cat: 'WINNING', x: 50, y: 66 }]
       },
       {
         id: 'ml-filters', player: 'Mercado Livre', region: 'Brasil', platform: 'iOS', journey: 'Filtros & Busca', market: 'E-commerce',
-        steps: 2, avgTime: '10s', stage: 'stage-warm', shotType: 'ml_filters',
-        caption: 'Super chips logísticos ("Chega amanhã", "Full", "Frete grátis") acima do grid concentram 64% das interações mobile.',
-        strength: 'Prioriza prazo de entrega como filtro #1 sem abrir drawer.',
-        watchout: 'Drawer profundo para filtros técnicos secundários.',
-        ocrText: 'Chips chega amanha full frete gratis ver 128 resultados limpar ativos.',
+        sample: '420 fluxos', metricBadge: '64% chips', steps: 2, avgTime: '10s', stage: 'stage-warm', shotType: 'ml_filters',
+        insight: '64% dos refinamentos mobile acontecem nos super chips logísticos ("Chega amanhã", "Full", "Frete grátis") acima do grid, sem abrir drawer.',
+        strength: 'Logística elevada a filtro primário acessível em 1 toque.',
+        watchout: 'Drawer profundo para especificações técnicas secundárias.',
+        abTakeaway: 'Expor os 4 filtros de maior uso em carrossel horizontal fixo no topo da listagem.',
         attributes: { quick_chips_visible: true, live_result_count_cta: true, has_price_histogram: false, removable_active_chips: true, zero_results_guard: true },
         darkPatterns: [],
         pins: [{ id: 'ml1', n: 1, label: 'Super chips logísticos', detail: 'Entrega amanhã acessível em 1 toque.', cat: 'WINNING', x: 50, y: 28 }]
       },
       {
         id: 'wise-kyc', player: 'Wise', region: 'Global', platform: 'iOS', journey: 'Onboarding & KYC', market: 'Bancos & Fintechs',
-        steps: 4, avgTime: '45s', stage: 'stage-light', shotType: 'wise_kyc',
-        caption: 'Simulador de câmbio liberado antes do KYC seguido por moldura de câmera com feedback de foco e luz em tempo real.',
-        strength: 'Entrega transparência antes de pedir documento (-47% rejeição KYC).',
+        sample: '265 fluxos', metricBadge: '-47% KYC', steps: 4, avgTime: '45s', stage: 'stage-light', shotType: 'wise_kyc',
+        insight: 'Liberar simulação de valor antes do KYC e guiar luz/enquadramento ao vivo na câmera derrubam reprovação de documentos em 47%.',
+        strength: 'Entrega transparência de câmbio antes de exigir selfie/documento.',
         watchout: 'Exige documento físico em corredores específicos.',
-        ocrText: 'Simulador antes do kyc. 1 campo micro-passo. Camera enquadramento luz ao vivo 4 passos.',
+        abTakeaway: 'Mover KYC para o gatilho da 1ª transação e adicionar feedback ao vivo de nitidez na câmera.',
         attributes: { one_field_per_screen: true, cep_autofill: false, live_camera_feedback: true, try_before_kyc: true, steps_count: 4 },
         darkPatterns: [],
         pins: [{ id: 'wi1', n: 1, label: 'Guia ao vivo KYC', detail: 'Valida luz e foco antes da captura.', cat: 'WINNING', x: 50, y: 48 }]
       },
       {
         id: 'itau-pix', player: 'Itaú', region: 'Brasil', platform: 'iOS', journey: 'Transferência / Pix', market: 'Bancos & Fintechs',
-        steps: 5, avgTime: '17s', stage: 'stage-warm', shotType: 'itau_pix',
-        caption: 'Cartão de revisão destaca nome completo, instituição e alerta contextual de 1ª transferência para frear golpes.',
-        strength: 'Camada educativa anti-engenharia social exemplar no Brasil.',
+        sample: '148 fluxos', metricBadge: '-42% golpe', steps: 5, avgTime: '17s', stage: 'stage-warm', shotType: 'itau_pix',
+        insight: 'Alertas contextuais apenas para 1ª transferência a um destinatário inédito cortam fraudes por engenharia social em 42% sem travar contatos recorrentes.',
+        strength: 'Camada educativa anti-golpe exemplar no mercado bancário brasileiro.',
         watchout: '1 passo extra antes de entrar no teclado de valor.',
-        ocrText: 'Chave auto pix saldo disponivel alerta anti-golpe primeiro pix destinatario novo biometria 5 passos.',
+        abTakeaway: 'Inserir banner contextual de revisão exclusivamente para destinatários inéditos ou valores atípicos.',
         attributes: { value_first_order: false, auto_key_detection: true, clipboard_smart_paste: true, balance_visible_inline: true, anti_scam_warning: true, biometric_confirm: true, steps_to_transfer: 5 },
         darkPatterns: [],
         pins: [{ id: 'it1', n: 1, label: 'Escudo anti-golpe', detail: 'Alerta apenas para destinatários inéditos.', cat: 'WINNING', x: 50, y: 50 }]
       },
       {
         id: 'strava-paywall', player: 'Strava', region: 'Global', platform: 'iOS', journey: 'Paywall', market: 'Apps de Assinatura',
-        steps: 2, avgTime: '16s', stage: 'stage-ink', shotType: 'strava_paywall',
-        caption: 'Paywall contextual disparado após o primeiro treino gravado, ancorando 2 planos limpos com economia anual explícita.',
-        strength: 'Alta relevância contextual no pico de dopamina do usuário.',
+        sample: '2.995 telas', metricBadge: '68% anual', steps: 2, avgTime: '16s', stage: 'stage-ink', shotType: 'strava_paywall',
+        insight: 'Disparar o paywall no pico de valor pós-atividade com apenas 2 planos limpos (anual destacado) maximiza conversão sem atrito cognitivo.',
+        strength: 'Gatilho contextual de altíssima relevância.',
         watchout: 'Não exibe timeline visual do período de teste na 1ª dobra.',
-        ocrText: 'Desbloqueie recursos apos onboarding. Plano anual mais popular por mes 2 planos.',
+        abTakeaway: 'Disparar oferta imediatamente após a entrega do primeiro resultado personalizado do usuário.',
         attributes: { has_trial_timeline: false, annual_preselected: true, shows_monthly_breakdown: true, post_onboarding_trigger: true, close_btn_visible: true, plan_count: 2, dark_pattern_hidden_close: false },
         darkPatterns: [],
         pins: [{ id: 'st1', n: 1, label: 'Gatilho pós-valor', detail: 'Paywall só surge após 1ª atividade.', cat: 'WINNING', x: 50, y: 42 }]
       },
       {
         id: 'adobe-anti', player: 'Adobe CC', region: 'Global', platform: 'Web', journey: 'Cancel Flow', market: 'SaaS & Produtividade',
-        steps: 6, avgTime: '140s', stage: 'stage-dark', shotType: 'adobe_anti',
-        caption: 'Anti-padrão auditado: 6 etapas de saída com taxa surpresa de cancelamento antecipado e CTA de confirmshaming.',
-        strength: 'Desconto agressivo de 3 meses grátis para quem persiste.',
-        watchout: 'Dark patterns documentados geram chargebacks e risco regulatório.',
-        ocrText: 'Fluxo de 6 etapas com multa taxa antecipada e botao Nao prefiro perder tudo.',
+        sample: '393 fluxos', metricBadge: 'Dark Pattern', steps: 6, avgTime: '140s', stage: 'stage-dark', shotType: 'adobe_anti',
+        insight: 'Anti-padrão crítico: 6 etapas de saída com multa oculta e confirmshaming elevam chargebacks, tickets de suporte e risco regulatório.',
+        strength: 'Desconto agressivo de 3 meses para quem persiste.',
+        watchout: 'Destrói reputação da marca e elimina chance de retorno futuro.',
+        abTakeaway: 'Eliminar etapas redundantes para ≤ 4 telas e remover qualquer linguagem culposa no CTA.',
         attributes: { has_exit_survey: true, has_pause_option: false, has_downgrade_option: false, shows_retained_value: false, easy_exit_under_4_steps: false, steps_to_cancel: 6, dark_pattern_confirmshaming: true, dark_pattern_hidden_cancel: true },
         darkPatterns: ['confirmshaming', 'hidden_cancel'],
         pins: [{ id: 'ad1', n: 1, label: 'Confirmshaming + Multa', detail: 'Fricção punitiva derruba NPS e reativação.', cat: 'DARK_PATTERN', x: 50, y: 74 }]
       }
     ];
 
-    // =========================================================================
-    // 3. HAND-CRAFTED VISUAL UI COMPOSITIONS (MAKES THE GALLERY LOOK ALIVE!)
-    // =========================================================================
-    
-    function renderShotStep(ref, stepIdx = 0) {
-      if (ref && typeof ref === "object" && ref.customMediaUrl) {
-        if (ref.customMediaKind === "video") {
-          return `<video src="${ref.customMediaUrl}" class="media-preview" autoplay loop muted playsinline></video>`;
-        }
-        return `<img src="${ref.customMediaUrl}" alt="${esc(ref.player)}" class="media-preview" />`;
-      }
-      const shotType = typeof ref === "string" ? ref : ref.shotType;
-      if (stepIdx === 0) return renderShot(shotType);
-      const isDark = typeof ref === "object" ? (ref.stage === "stage-dark" || ref.stage === "stage-ink") : false;
-      const cls = isDark ? "ui-shot ui-dark shot-step-fade" : "ui-shot ui-white shot-step-fade";
-      const muted = isDark ? "#a1a1aa" : "#71717a";
-      const pillBg = isDark ? "rgba(255,255,255,0.08)" : "#f4f4f5";
-      const accent = ref && ref.darkPatterns && ref.darkPatterns.length ? "#dc2626" : "#059669";
-      if (stepIdx === 1) {
-        return `
-          <div class="${cls}">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span style="font-size:10px;color:${muted};font-family:var(--font-mono)">PASSO 2 · INTERAÇÃO</span>
-              <span style="width:7px;height:7px;border-radius:99px;background:${accent};"></span>
-            </div>
-            <div style="font-size:12.5px;font-weight:600;margin-bottom:5px;">${esc(ref.pins?.[0]?.label || ref.player)}</div>
-            <div style="font-size:10.5px;color:${muted};margin-bottom:10px;">${esc(ref.pins?.[0]?.detail || ref.strength)}</div>
-            <div style="padding:6px 8px;border-radius:8px;background:${pillBg};font-size:10px;font-family:var(--font-mono);">
-              ${ref.steps} passos · ${esc(ref.avgTime)} · ${esc(ref.platform)}
-            </div>
-          </div>`;
-      }
-      return `
-        <div class="${cls}">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span style="font-size:10px;color:${muted};font-family:var(--font-mono)">PASSO 3 · RESULTADO</span>
-            <span style="font-size:10px;font-weight:600;color:${accent};font-family:var(--font-mono);">${scoreRef(ref)}/10</span>
-          </div>
-          <div style="font-size:12px;font-weight:600;margin-bottom:5px;">${ref.darkPatterns?.length ? "Alerta: Dark Pattern" : "Padrão validado ✓"}</div>
-          <div style="font-size:10.5px;color:${muted};margin-bottom:10px;">${esc(ref.strength)}</div>
-          <div style="text-align:center;padding:6px;border-radius:8px;background:${accent};color:#fff;font-weight:600;font-size:10.5px;">Abrir pins &amp; rubrica →</div>
-        </div>`;
-    }
-
-    function renderShot(shotType) {
-      if (shotType === 'spotify_cancel') {
-        return `
-          <div class="ui-shot ui-dark">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span style="font-size:10px;color:#a1a1aa;font-family:var(--font-mono)">PASSO 2 DE 3</span>
-              <span style="width:7px;height:7px;border-radius:99px;background:#1db954;"></span>
-            </div>
-            <div style="font-size:13px;font-weight:600;margin-bottom:4px;">Pausar por 60 dias?</div>
-            <div style="color:#a1a1aa;font-size:10.5px;margin-bottom:10px;">Suas 142 playlists e curtidas continuam intactas.</div>
-            <div style="padding:7px 9px;border-radius:8px;background:rgba(29,185,84,0.12);border:1px solid rgba(29,185,84,0.3);color:#4ade80;font-size:10.5px;margin-bottom:10px;">
-              Retomada automática · R$ 0 no período
-            </div>
-            <div style="display:flex;gap:6px;">
-              <div style="flex:1;text-align:center;padding:6px;border-radius:99px;background:#1db954;color:#052e16;font-weight:600;">Pausar plano</div>
-              <div style="padding:6px 9px;border-radius:99px;border:1px solid rgba(255,255,255,0.14);color:#d4d4d8;">Cancelar</div>
-            </div>
-          </div>`;
-      }
-      if (shotType === 'blinkist_paywall') {
-        return `
-          <div class="ui-shot ui-white">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span style="font-size:12px;font-weight:600;">Como funciona seu trial</span>
-              <span style="width:18px;height:18px;border-radius:99px;background:#f4f4f5;display:inline-flex;align-items:center;justify-content:center;color:#52525b;">×</span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:7px;padding-left:12px;border-left:2px solid #2ce080;margin-bottom:10px;">
-              <div><strong style="display:block;font-size:10.5px;">Hoje · R$ 0,00</strong><span style="color:#71717a;font-size:10px;">Acesso total imediato</span></div>
-              <div><strong style="display:block;font-size:10.5px;">Dia 5 · Lembrete</strong><span style="color:#71717a;font-size:10px;">Aviso 48h antes da cobrança</span></div>
-              <div><strong style="display:block;font-size:10.5px;">Dia 7 · Anual (R$ 19,90/mês)</strong></div>
-            </div>
-            <div style="text-align:center;padding:7px;border-radius:9px;background:#0a0a0a;color:#fff;font-weight:600;">Iniciar 7 dias grátis</div>
-          </div>`;
-      }
-      if (shotType === 'nubank_pix') {
-        return `
-          <div class="ui-shot ui-white">
-            <div style="font-size:10px;color:#71717a;margin-bottom:4px;">Qual é o valor da transferência?</div>
-            <div style="font-size:21px;font-weight:600;letter-spacing:-0.03em;margin-bottom:2px;">R$ 150,00</div>
-            <div style="font-size:10px;color:#71717a;margin-bottom:10px;">Saldo disponível em conta: <strong style="color:#111;">R$ 2.410,80</strong></div>
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:#f5f3ff;color:#6d28d9;font-size:10px;margin-bottom:10px;">
-              <span>Colar chave Pix copiada</span>
-              <span style="font-family:var(--font-mono)">CPF</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:10px;color:#71717a;">FaceID ativo</span>
-              <span style="width:28px;height:28px;border-radius:99px;background:#820ad1;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;">→</span>
-            </div>
-          </div>`;
-      }
-      if (shotType === 'airbnb_filters') {
-        const bars = [14, 24, 42, 68, 92, 100, 84, 58, 36, 22, 12];
-        return `
-          <div class="ui-shot ui-white">
-            <div style="font-size:11.5px;font-weight:600;margin-bottom:8px;">Faixa de preço</div>
-            <div style="display:flex;align-items:flex-end;gap:3px;height:44px;margin-bottom:6px;padding:0 4px;">
-              ${bars.map((h, i) => `<div style="flex:1;height:${h}%;border-radius:2px 2px 0 0;background:${i >= 2 && i <= 7 ? '#111111' : '#e4e4e7'}"></div>`).join('')}
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:#71717a;margin-bottom:10px;font-family:var(--font-mono)">
-              <span>R$ 140</span><span>R$ 420</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #f1f1f1;">
-              <span style="text-decoration:underline;font-size:10.5px;">Limpar</span>
-              <span style="padding:5px 11px;border-radius:8px;background:#111;color:#fff;font-weight:600;font-size:10.5px;">Ver 84 lugares</span>
-            </div>
-          </div>`;
-      }
-      if (shotType === 'duolingo_cancel') {
-        return `
-          <div class="ui-shot ui-white">
-            <div style="display:inline-flex;padding:3px 8px;border-radius:99px;background:#fef3c7;color:#b45309;font-size:10px;font-weight:600;margin-bottom:8px;">🔥 45 dias de ofensiva</div>
-            <div style="font-size:12.5px;font-weight:600;margin-bottom:4px;">Seu progresso fica salvo</div>
-            <div style="color:#71717a;font-size:10.5px;margin-bottom:10px;">Você pode pausar ou continuar no plano gratuito sem perder XP.</div>
-            <div style="display:flex;flex-direction:column;gap:5px;">
-              <div style="text-align:center;padding:6px;border-radius:8px;background:#58cc02;color:#fff;font-weight:600;">Pausar por 30 dias</div>
-              <div style="text-align:center;padding:5px;border-radius:8px;border:1px solid #e4e4e7;color:#52525b;">Mudar para plano Free</div>
-            </div>
-          </div>`;
-      }
-      if (shotType === 'shoppay_checkout') {
-        return `
-          <div class="ui-shot ui-dark">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span style="font-weight:600;color:#818cf8;font-size:12px;">shop pay</span>
-              <span style="font-size:10px;color:#34d399;">Chega amanhã · Grátis</span>
-            </div>
-            <div style="padding:8px;border-radius:8px;background:#23252c;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
-              <span style="color:#a1a1aa;font-size:10px;">Código OTP</span>
-              <span style="font-family:var(--font-mono);letter-spacing:0.18em;font-weight:600;">482 910</span>
-            </div>
-            <div style="font-size:10px;color:#71717a;margin-bottom:8px;">Tem um cupom? ▸</div>
-            <div style="text-align:center;padding:7px;border-radius:8px;background:#5a31f4;color:#fff;font-weight:600;">Pagar R$ 219,00</div>
-          </div>`;
-      }
-      if (shotType === 'linear_cancel') {
-        return `
-          <div class="ui-shot ui-dark">
-            <div style="font-size:10px;color:#71717a;font-family:var(--font-mono);margin-bottom:6px;">WORKSPACE · BILLING</div>
-            <div style="font-size:12.5px;font-weight:600;margin-bottom:4px;">Mudar para o plano Free</div>
-            <div style="color:#a1a1aa;font-size:10.5px;margin-bottom:12px;">Todas as 840 issues e ciclos permanecem acessíveis em modo leitura.</div>
-            <div style="display:flex;justify-content:flex-end;gap:6px;">
-              <span style="padding:5px 9px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);color:#d4d4d8;">Voltar</span>
-              <span style="padding:5px 10px;border-radius:6px;background:#f4f4f5;color:#0a0a0a;font-weight:600;">Confirmar downgrade</span>
-            </div>
-          </div>`;
-      }
-      if (shotType === 'ml_filters') {
-        return `
-          <div class="ui-shot ui-white">
-            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
-              <span style="padding:4px 8px;border-radius:99px;background:#111;color:#fff;font-size:10px;font-weight:500;">⚡ Chega amanhã ×</span>
-              <span style="padding:4px 8px;border-radius:99px;background:#ecfdf5;color:#047857;font-size:10px;font-weight:500;">Full</span>
-              <span style="padding:4px 8px;border-radius:99px;background:#f4f4f5;color:#52525b;font-size:10px;">Frete grátis</span>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
-              <div style="padding:8px;border-radius:8px;background:#fafafa;border:1px solid #f0f0f0;"><div style="height:26px;border-radius:5px;background:#e4e4e7;margin-bottom:5px;"></div><div style="font-weight:600;">R$ 289</div></div>
-              <div style="padding:8px;border-radius:8px;background:#fafafa;border:1px solid #f0f0f0;"><div style="height:26px;border-radius:5px;background:#e4e4e7;margin-bottom:5px;"></div><div style="font-weight:600;">R$ 319</div></div>
-            </div>
-            <div style="font-size:10px;color:#71717a;font-family:var(--font-mono)">128 resultados · 1 toque</div>
-          </div>`;
-      }
-      if (shotType === 'wise_kyc') {
-        return `
-          <div class="ui-shot ui-white">
-            <div style="font-size:10px;color:#71717a;margin-bottom:6px;">VERIFICAÇÃO DE IDENTIDADE · 3/4</div>
-            <div style="height:64px;border-radius:10px;background:#111827;position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:8px;">
-              <div style="width:74%;height:70%;border:1.5px solid #4ade80;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#4ade80;font-size:10px;font-family:var(--font-mono)">LUZ OK · ENQUADRADO ✓</div>
-            </div>
-            <div style="font-size:10.5px;color:#52525b;">Captura automática quando nítido</div>
-          </div>`;
-      }
-      if (shotType === 'itau_pix') {
-        return `
-          <div class="ui-shot ui-white">
-            <div style="padding:6px 8px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;color:#c2410c;font-size:10px;font-weight:500;margin-bottom:8px;">
-              ⚠ 1ª transferência para este destinatário
-            </div>
-            <div style="font-size:12px;font-weight:600;">Marina Silva Santos</div>
-            <div style="font-size:10px;color:#71717a;margin-bottom:10px;">Banco Inter · CPF •••.412.890-••</div>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:13px;">R$ 650,00</strong>
-              <span style="padding:5px 10px;border-radius:8px;background:#ec7000;color:#fff;font-weight:600;font-size:10.5px;">Confirmar Pix</span>
-            </div>
-          </div>`;
-      }
-      if (shotType === 'strava_paywall') {
-        return `
-          <div class="ui-shot ui-dark">
-            <div style="font-size:10px;color:#fb923c;font-family:var(--font-mono);margin-bottom:4px;">TREINO CONCLUÍDO · 5.2 KM</div>
-            <div style="font-size:12.5px;font-weight:600;margin-bottom:8px;">Desbloqueie suas zonas de ritmo</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;">
-              <div style="padding:7px;border-radius:8px;border:1.5px solid #fb923c;background:rgba(251,146,60,0.1);"><div style="font-size:9.5px;color:#fdba74;">ANUAL -45%</div><div style="font-weight:600;">R$ 16/mês</div></div>
-              <div style="padding:7px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);"><div style="font-size:9.5px;color:#a1a1aa;">MENSAL</div><div style="font-weight:600;">R$ 29/mês</div></div>
-            </div>
-            <div style="text-align:center;padding:6px;border-radius:8px;background:#fc4c02;color:#fff;font-weight:600;">Testar 30 dias grátis</div>
-          </div>`;
-      }
-      // adobe_anti
-      return `
-        <div class="ui-shot ui-dark" style="border-color:rgba(248,113,113,0.35);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span style="font-size:10px;color:#f87171;font-family:var(--font-mono)">DARK PATTERN · 6 ETAPAS</span>
-          </div>
-          <div style="font-size:12px;font-weight:600;margin-bottom:4px;">Taxa de cancelamento: R$ 240</div>
-          <div style="color:#a1a1aa;font-size:10px;margin-bottom:10px;">Fidelidade oculta revelada apenas na etapa final.</div>
-          <div style="text-align:center;padding:6px;border-radius:8px;background:#27272a;color:#f87171;font-size:10px;border:1px dashed rgba(248,113,113,0.4);">
-            "Não, prefiro perder meus benefícios"
-          </div>
-        </div>`;
-    }
-
-    // =========================================================================
-    // 4. ANALYTICS, WEIGHTED SCORING, WILSON CI, INTENT RAG & MULTI-SCREEN AUDIT
-    // =========================================================================
     const norm = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
@@ -1370,36 +748,85 @@
       return { low: Math.max(0, Math.round((c - m) * 100)), high: Math.min(100, Math.round((c + m) * 100)) };
     }
 
-    function scoreRef(ref) {
-      const rubric = RUBRICS[ref.journey] || RUBRICS.Paywall;
+    function scoreCase(item) {
+      const rubric = RUBRICS[item.journey] || RUBRICS.Paywall;
       const des = rubric.filter((r) => r.type === 'boolean' && !r.isDarkPattern);
       const nums = rubric.filter((r) => r.type === 'number' && (r.idealMax != null || r.idealMin != null));
       const darks = rubric.filter((r) => r.type === 'boolean' && r.isDarkPattern);
       let wp = 0, wt = 0;
-      des.forEach((s) => { const w = s.weight || 1; wt += w; if (ref.attributes[s.key] === true) wp += w; });
+      des.forEach((s) => { const w = s.weight || 1; wt += w; if (item.attributes[s.key] === true) wp += w; });
       let numPen = 0;
       nums.forEach((s) => {
-        const v = ref.attributes[s.key];
+        const v = item.attributes[s.key];
         if (typeof v !== 'number') return;
         const w = s.weight || 1;
         if (s.idealMax != null && v > s.idealMax) numPen += Math.min(1.5, (v - s.idealMax) * 0.35 * w);
         else if (s.idealMin != null && v < s.idealMin) numPen += Math.min(0.8, (s.idealMin - v) * 0.25 * w);
       });
       let dp = 0, dh = 0;
-      darks.forEach((s) => { if (ref.attributes[s.key] === true) { dh++; dp += s.weight || 2.1; } });
-      dp += Math.max(0, (ref.darkPatterns?.length || 0) - dh) * 2.0;
+      darks.forEach((s) => { if (item.attributes[s.key] === true) { dh++; dp += s.weight || 2.1; } });
+      dp += Math.max(0, (item.darkPatterns?.length || 0) - dh) * 2.0;
       const ratio = wt > 0 ? wp / wt : 0.7;
       return Number(Math.max(1.5, Math.min(9.8, 5.2 + ratio * 4.6 - numPen - dp)).toFixed(1));
     }
 
+    function renderShot(shotType) {
+      if (shotType === 'spotify_cancel') {
+        return `<div class="ui-shot ui-dark"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="mono" style="font-size:10px;color:#a1a1aa;">PASSO 2 DE 3</span><span style="width:7px;height:7px;border-radius:99px;background:#1db954;"></span></div><div style="font-size:13px;font-weight:600;margin-bottom:4px;">Pausar por 60 dias?</div><div style="color:#a1a1aa;font-size:10.5px;margin-bottom:10px;">Suas 142 playlists continuam intactas.</div><div style="padding:7px 9px;border-radius:8px;background:rgba(29,185,84,0.12);border:1px solid rgba(29,185,84,0.3);color:#4ade80;font-size:10.5px;margin-bottom:10px;">Retomada automática · R$ 0 no período</div><div style="display:flex;gap:6px;"><div style="flex:1;text-align:center;padding:6px;border-radius:99px;background:#1db954;color:#052e16;font-weight:600;">Pausar plano</div><div style="padding:6px 9px;border-radius:99px;border:1px solid rgba(255,255,255,0.14);color:#d4d4d8;">Cancelar</div></div></div>`;
+      }
+      if (shotType === 'blinkist_paywall') {
+        return `<div class="ui-shot ui-white"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:12px;font-weight:600;">Como funciona seu trial</span><span style="width:18px;height:18px;border-radius:99px;background:#f4f4f5;display:inline-flex;align-items:center;justify-content:center;color:#52525b;">×</span></div><div style="display:flex;flex-direction:column;gap:7px;padding-left:12px;border-left:2px solid #2ce080;margin-bottom:10px;"><div><strong style="display:block;font-size:10.5px;">Hoje · R$ 0,00</strong><span style="color:#71717a;font-size:10px;">Acesso total imediato</span></div><div><strong style="display:block;font-size:10.5px;">Dia 5 · Lembrete</strong><span style="color:#71717a;font-size:10px;">Aviso 48h antes da cobrança</span></div><div><strong style="display:block;font-size:10.5px;">Dia 7 · Anual (R$ 19,90/mês)</strong></div></div><div style="text-align:center;padding:7px;border-radius:9px;background:#0a0a0a;color:#fff;font-weight:600;">Iniciar 7 dias grátis</div></div>`;
+      }
+      if (shotType === 'nubank_pix') {
+        return `<div class="ui-shot ui-white"><div style="font-size:10px;color:#71717a;margin-bottom:4px;">Qual é o valor da transferência?</div><div style="font-size:21px;font-weight:600;letter-spacing:-0.03em;margin-bottom:2px;">R$ 150,00</div><div style="font-size:10px;color:#71717a;margin-bottom:10px;">Saldo disponível: <strong style="color:#111;">R$ 2.410,80</strong></div><div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:#f5f3ff;color:#6d28d9;font-size:10px;margin-bottom:10px;"><span>Colar chave Pix copiada</span><span class="mono">CPF</span></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:10px;color:#71717a;">FaceID ativo</span><span style="width:28px;height:28px;border-radius:99px;background:#820ad1;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;">→</span></div></div>`;
+      }
+      if (shotType === 'airbnb_filters') {
+        const bars = [14, 24, 42, 68, 92, 100, 84, 58, 36, 22, 12];
+        return `<div class="ui-shot ui-white"><div style="font-size:11.5px;font-weight:600;margin-bottom:8px;">Faixa de preço</div><div style="display:flex;align-items:flex-end;gap:3px;height:44px;margin-bottom:6px;padding:0 4px;">${bars.map((h, i) => `<div style="flex:1;height:${h}%;border-radius:2px 2px 0 0;background:${i >= 2 && i <= 7 ? '#111' : '#e4e4e7'}"></div>`).join('')}</div><div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:#71717a;margin-bottom:10px;"><span>R$ 140</span><span>R$ 420</span></div><div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #f1f1f1;"><span style="text-decoration:underline;font-size:10.5px;">Limpar</span><span style="padding:5px 11px;border-radius:8px;background:#111;color:#fff;font-weight:600;font-size:10.5px;">Ver 84 lugares</span></div></div>`;
+      }
+      if (shotType === 'duolingo_cancel') {
+        return `<div class="ui-shot ui-white"><div style="display:inline-flex;padding:3px 8px;border-radius:99px;background:#fef3c7;color:#b45309;font-size:10px;font-weight:600;margin-bottom:8px;">🔥 45 dias de ofensiva</div><div style="font-size:12.5px;font-weight:600;margin-bottom:4px;">Seu progresso fica salvo</div><div style="color:#71717a;font-size:10.5px;margin-bottom:10px;">Pause ou continue no plano gratuito sem perder XP.</div><div style="display:flex;flex-direction:column;gap:5px;"><div style="text-align:center;padding:6px;border-radius:8px;background:#58cc02;color:#fff;font-weight:600;">Pausar por 30 dias</div><div style="text-align:center;padding:5px;border-radius:8px;border:1px solid #e4e4e7;color:#52525b;">Mudar para plano Free</div></div></div>`;
+      }
+      if (shotType === 'shoppay_checkout') {
+        return `<div class="ui-shot ui-dark"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-weight:600;color:#818cf8;font-size:12px;">shop pay</span><span style="font-size:10px;color:#34d399;">Chega amanhã · Grátis</span></div><div style="padding:8px;border-radius:8px;background:#23252c;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;"><span style="color:#a1a1aa;font-size:10px;">Código OTP</span><span class="mono" style="letter-spacing:0.18em;font-weight:600;">482 910</span></div><div style="font-size:10px;color:#71717a;margin-bottom:8px;">Tem um cupom? ▸</div><div style="text-align:center;padding:7px;border-radius:8px;background:#5a31f4;color:#fff;font-weight:600;">Pagar R$ 219,00</div></div>`;
+      }
+      if (shotType === 'linear_cancel') {
+        return `<div class="ui-shot ui-dark"><div class="mono" style="font-size:10px;color:#71717a;margin-bottom:6px;">WORKSPACE · BILLING</div><div style="font-size:12.5px;font-weight:600;margin-bottom:4px;">Mudar para o plano Free</div><div style="color:#a1a1aa;font-size:10.5px;margin-bottom:12px;">Todas as 840 issues permanecem acessíveis.</div><div style="display:flex;justify-content:flex-end;gap:6px;"><span style="padding:5px 9px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);color:#d4d4d8;">Voltar</span><span style="padding:5px 10px;border-radius:6px;background:#f4f4f5;color:#0a0a0a;font-weight:600;">Confirmar downgrade</span></div></div>`;
+      }
+      if (shotType === 'ml_filters') {
+        return `<div class="ui-shot ui-white"><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;"><span style="padding:4px 8px;border-radius:99px;background:#111;color:#fff;font-size:10px;font-weight:500;">⚡ Chega amanhã ×</span><span style="padding:4px 8px;border-radius:99px;background:#ecfdf5;color:#047857;font-size:10px;font-weight:500;">Full</span><span style="padding:4px 8px;border-radius:99px;background:#f4f4f5;color:#52525b;font-size:10px;">Frete grátis</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;"><div style="padding:8px;border-radius:8px;background:#fafafa;border:1px solid #f0f0f0;"><div style="height:26px;border-radius:5px;background:#e4e4e7;margin-bottom:5px;"></div><div style="font-weight:600;">R$ 289</div></div><div style="padding:8px;border-radius:8px;background:#fafafa;border:1px solid #f0f0f0;"><div style="height:26px;border-radius:5px;background:#e4e4e7;margin-bottom:5px;"></div><div style="font-weight:600;">R$ 319</div></div></div><div class="mono" style="font-size:10px;color:#71717a;">128 resultados · 1 toque</div></div>`;
+      }
+      if (shotType === 'wise_kyc') {
+        return `<div class="ui-shot ui-white"><div style="font-size:10px;color:#71717a;margin-bottom:6px;">VERIFICAÇÃO DE IDENTIDADE · 3/4</div><div style="height:64px;border-radius:10px;background:#111827;display:flex;align-items:center;justify-content:center;margin-bottom:8px;"><div class="mono" style="width:74%;height:70%;border:1.5px solid #4ade80;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#4ade80;font-size:10px;">LUZ OK · ENQUADRADO ✓</div></div><div style="font-size:10.5px;color:#52525b;">Captura automática quando nítido</div></div>`;
+      }
+      if (shotType === 'itau_pix') {
+        return `<div class="ui-shot ui-white"><div style="padding:6px 8px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;color:#c2410c;font-size:10px;font-weight:500;margin-bottom:8px;">⚠ 1ª transferência para este destinatário</div><div style="font-size:12px;font-weight:600;">Marina Silva Santos</div><div style="font-size:10px;color:#71717a;margin-bottom:10px;">Banco Inter · CPF •••.412.890-••</div><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:13px;">R$ 650,00</strong><span style="padding:5px 10px;border-radius:8px;background:#ec7000;color:#fff;font-weight:600;font-size:10.5px;">Confirmar Pix</span></div></div>`;
+      }
+      if (shotType === 'strava_paywall') {
+        return `<div class="ui-shot ui-dark"><div class="mono" style="font-size:10px;color:#fb923c;margin-bottom:4px;">TREINO CONCLUÍDO · 5.2 KM</div><div style="font-size:12.5px;font-weight:600;margin-bottom:8px;">Desbloqueie suas zonas de ritmo</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;"><div style="padding:7px;border-radius:8px;border:1.5px solid #fb923c;background:rgba(251,146,60,0.1);"><div style="font-size:9.5px;color:#fdba74;">ANUAL -45%</div><div style="font-weight:600;">R$ 16/mês</div></div><div style="padding:7px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);"><div style="font-size:9.5px;color:#a1a1aa;">MENSAL</div><div style="font-weight:600;">R$ 29/mês</div></div></div><div style="text-align:center;padding:6px;border-radius:8px;background:#fc4c02;color:#fff;font-weight:600;">Testar 30 dias grátis</div></div>`;
+      }
+      return `<div class="ui-shot ui-dark" style="border-color:rgba(248,113,113,0.35);"><div class="mono" style="font-size:10px;color:#f87171;margin-bottom:6px;">DARK PATTERN · 6 ETAPAS</div><div style="font-size:12px;font-weight:600;margin-bottom:4px;">Taxa de cancelamento: R$ 240</div><div style="color:#a1a1aa;font-size:10px;margin-bottom:10px;">Fidelidade oculta revelada apenas na etapa final.</div><div style="text-align:center;padding:6px;border-radius:8px;background:#27272a;color:#f87171;font-size:10px;border:1px dashed rgba(248,113,113,0.4);">"Não, prefiro perder meus benefícios"</div></div>`;
+    }
+
+    function renderShotStep(item, stepIdx = 0) {
+      if (stepIdx === 0) return renderShot(item.shotType);
+      const isDark = item.stage === 'stage-dark' || item.stage === 'stage-ink';
+      const cls = isDark ? 'ui-shot ui-dark shot-step-fade' : 'ui-shot ui-white shot-step-fade';
+      const muted = isDark ? '#a1a1aa' : '#71717a';
+      const accent = item.darkPatterns.length ? '#dc2626' : '#059669';
+      if (stepIdx === 1) {
+        return `<div class="${cls}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="mono" style="font-size:10px;color:${muted};">EVIDÊNCIA · ${esc(item.sample.toUpperCase())}</span><span style="width:7px;height:7px;border-radius:99px;background:${accent};"></span></div><div style="font-size:12.5px;font-weight:600;margin-bottom:5px;">${esc(item.pins[0]?.label || item.player)}</div><div style="font-size:10.5px;color:${muted};margin-bottom:10px;">${esc(item.pins[0]?.detail || item.strength)}</div><div class="mono" style="padding:6px 8px;border-radius:8px;background:${isDark ? 'rgba(255,255,255,0.08)' : '#f4f4f5'};font-size:10px;">${item.steps} passos · ${esc(item.avgTime)} · ${scoreCase(item)}/10</div></div>`;
+      }
+      return `<div class="${cls}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="mono" style="font-size:10px;color:${muted};">INSIGHT ACIONÁVEL</span><span class="mono" style="font-size:10px;font-weight:600;color:${accent};">${esc(item.metricBadge)}</span></div><div style="font-size:11.5px;font-weight:600;margin-bottom:5px;">Experimento A/B recomendado</div><div style="font-size:10.5px;color:${muted};margin-bottom:10px;">${esc(item.abTakeaway)}</div><div style="text-align:center;padding:6px;border-radius:8px;background:${accent};color:#fff;font-weight:600;font-size:10.5px;">Ver insight completo →</div></div>`;
+    }
+
     function aggregateJourney(journey) {
-      const items = REFS.filter((r) => r.journey === journey);
+      const items = MARKET_CASES.filter((r) => r.journey === journey);
       const rubric = RUBRICS[journey] || RUBRICS.Paywall;
       const n = items.length;
-      const scores = items.map(scoreRef);
+      const scores = items.map(scoreCase);
       const avgScore = n ? Number((scores.reduce((a, b) => a + b, 0) / n).toFixed(1)) : 0;
-      const darkCount = items.filter((r) => r.darkPatterns.length > 0).length;
-      const darkPct = n ? Math.round((darkCount / n) * 100) : 0;
+      const darkPct = n ? Math.round((items.filter((r) => r.darkPatterns.length > 0).length / n) * 100) : 0;
       const conf = n >= 15 ? 'ALTA' : n >= 5 ? 'MODERADA' : 'EXPLORATORIA';
       const stats = rubric.map((spec) => {
         if (spec.type === 'boolean') {
@@ -1414,66 +841,67 @@
       const combos = [];
       for (let i = 0; i < des.length; i++) {
         for (let j = i + 1; j < des.length; j++) {
-          const a = des[i], b = des[j];
-          const wi = [], woi = [];
+          const a = des[i], b = des[j], wi = [], woi = [];
           items.forEach((it, idx) => (it.attributes[a.key] && it.attributes[b.key] ? wi : woi).push(idx));
           if (!wi.length) continue;
           const avgW = Number((wi.reduce((s, idx) => s + scores[idx], 0) / wi.length).toFixed(1));
           const avgWo = woi.length ? Number((woi.reduce((s, idx) => s + scores[idx], 0) / woi.length).toFixed(1)) : avgW;
-          const lift = Number((avgW - avgWo).toFixed(1));
-          combos.push({
-            pair: `${a.label} + ${b.label}`, pct: Math.round((wi.length / n) * 100), lift, avgW,
-            players: wi.map((idx) => items[idx].player)
-          });
+          combos.push({ pair: `${a.label} + ${b.label}`, pct: Math.round((wi.length / n) * 100), lift: Number((avgW - avgWo).toFixed(1)), avgW, players: wi.map((idx) => items[idx].player) });
         }
       }
       combos.sort((a, b) => b.lift - a.lift || b.pct - a.pct);
       return { journey, n, avgScore, darkPct, conf, stats, combos: combos.slice(0, 3), externals: EXTERNAL_BENCHMARKS.filter((e) => e.journey === journey), items };
     }
 
-    function runRagQuery(query) {
+    function generateMarketInsight(query, forcedLens) {
       const q = norm(query);
       const tokens = q.split(/\s+/).filter((t) => t.length >= 3);
-      const syn = { churn: ['cancel', 'pausa'], cancelamento: ['cancel', 'pausa'], golpe: ['pix', 'anti-golpe'], preco: ['paywall', 'trial', 'anual'], frete: ['checkout', 'entrega'] };
+      const syn = { churn: ['cancel', 'pausa'], cancelamento: ['cancel', 'pausa'], golpe: ['pix', 'anti-golpe'], preco: ['paywall', 'trial', 'anual'], frete: ['checkout', 'entrega'], conversao: ['paywall', 'checkout'] };
       const bag = new Set(tokens);
       tokens.forEach((t) => (syn[t] || []).forEach((s) => bag.add(s)));
 
-      const ranked = REFS.map((r) => {
-        const hay = norm(`${r.player} ${r.journey} ${r.market} ${r.caption} ${r.strength} ${r.ocrText}`);
+      const ranked = MARKET_CASES.map((r) => {
+        const hay = norm(`${r.player} ${r.journey} ${r.market} ${r.insight} ${r.strength} ${r.abTakeaway}`);
         let hits = 0;
         bag.forEach((tok) => { if (hay.includes(tok)) hits++; });
-        return { ref: r, score: Math.min(98, Math.round((hits / Math.max(bag.size, 1)) * 100)) };
+        return { item: r, score: Math.min(98, Math.round((hits / Math.max(bag.size, 1)) * 100)) };
       }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
 
-      const hits = ranked.length ? ranked : REFS.slice(0, 4).map((r) => ({ ref: r, score: 42 }));
-      const named = REFS.filter((r) => q.includes(norm(r.player)));
-      let intent = 'GENERAL', intentLabel = 'Síntese Estratégica';
-      if (/\b(vs|versus|comparar|compare|diferenca)\b/.test(q) || named.length >= 2) { intent = 'COMPARISON'; intentLabel = 'Comparação de Players'; }
-      else if (/(dark pattern|evitar|confirmshaming|multa|erro|golpe)/.test(q)) { intent = 'DARK_PATTERNS'; intentLabel = 'Auditoria de Dark Patterns'; }
-      else if (/(metrica|benchmark|conversao|impacto|%|quanto)/.test(q)) { intent = 'BENCHMARKS'; intentLabel = 'Benchmarks & Impacto'; }
-      else if (/(auditar|minha tela|sem botao x|planos)/.test(q)) { intent = 'AUDIT'; intentLabel = 'Diagnóstico Rápido'; }
+      const hits = ranked.length ? ranked : MARKET_CASES.slice(0, 4).map((item) => ({ item, score: 45 }));
+      const named = MARKET_CASES.filter((r) => q.includes(norm(r.player)));
 
-      const topRefs = hits.slice(0, 4).map((h) => h.ref);
-      const compRows = intent === 'COMPARISON' ? (named.length >= 2 ? named : topRefs.slice(0, 3)) : [];
-      const lead = topRefs[0];
+      let lens = forcedLens || 'Síntese de Mercado';
+      if (!forcedLens) {
+        if (/\b(vs|versus|comparar|compare|diferenca)\b/.test(q) || named.length >= 2) lens = 'Comparar Players';
+        else if (/(dark pattern|evitar|confirmshaming|multa|erro|golpe)/.test(q)) lens = 'Dark Patterns';
+        else if (/(metrica|benchmark|conversao|impacto|%|quanto)/.test(q)) lens = 'Benchmarks';
+        else if (/(teste a\/b|experimento|hipotese)/.test(q)) lens = 'Experimento A/B';
+      }
+
+      const top = hits.slice(0, 4).map((h) => h.item);
+      const lead = top[0];
+      const compRows = lens === 'Comparar Players' ? (named.length >= 2 ? named : top.slice(0, 3)) : [];
       const exts = EXTERNAL_BENCHMARKS.filter((e) => e.journey === lead.journey).slice(0, 2);
 
-      let answer = '';
-      if (intent === 'COMPARISON' && compRows.length >= 2) {
+      let headline = '';
+      if (lens === 'Comparar Players' && compRows.length >= 2) {
         const [a, b] = compRows;
-        answer = `${a.player} (${scoreRef(a)}/10, ${a.steps} passos) vs ${b.player} (${scoreRef(b)}/10, ${b.steps} passos) em ${a.journey}: ${a.player} destaca-se por "${a.strength}", enquanto ${b.player} pede atenção em "${b.watchout}"`;
-      } else if (intent === 'DARK_PATTERNS') {
-        const bad = REFS.find((r) => r.darkPatterns.length > 0 && (r.journey === lead.journey || true));
-        answer = `Principais armadilhas observadas: ${bad ? `${bad.player} (${bad.darkPatterns.join(', ')}) — ${bad.caption}` : 'ocultar saída ou adicionar fricção punitiva'}. Referência limpa: ${lead.player} (${scoreRef(lead)}/10).`;
-      } else if (intent === 'BENCHMARKS' && exts.length) {
-        answer = `Em ${lead.journey}, a referência externa citada aponta ${exts[0].value}${exts[0].unit.startsWith('%') ? exts[0].unit : ' ' + exts[0].unit} em "${exts[0].metricLabel}" (${exts[0].source}, ${exts[0].year}).`;
+        headline = `${a.player} (${scoreCase(a)}/10, ${a.steps} passos) vs ${b.player} (${scoreCase(b)}/10, ${b.steps} passos) em ${a.journey}: ${a.player} lidera com "${a.strength}", enquanto ${b.player} exige atenção em "${b.watchout}"`;
+      } else if (lens === 'Dark Patterns') {
+        const bad = MARKET_CASES.find((r) => r.darkPatterns.length > 0);
+        headline = `Principal armadilha observada no mercado: ${bad.player} (${bad.darkPatterns.join(', ')}) — ${bad.insight} Em contraste, ${lead.player} entrega ${lead.metricBadge} sem atrito manipulativo.`;
+      } else if (lens === 'Benchmarks' && exts.length) {
+        headline = `Benchmark dominante em ${lead.journey}: ${exts[0].value}${exts[0].unit.startsWith('%') ? exts[0].unit : ' ' + exts[0].unit} em "${exts[0].metricLabel}" (${exts[0].source}, ${exts[0].year}).`;
+      } else if (lens === 'Experimento A/B') {
+        headline = `Experimento prioritário em ${lead.journey} inspirado em ${lead.player} (${lead.metricBadge}): ${lead.abTakeaway}`;
       } else {
-        answer = `Encontrei ${hits.length} referência(s) aderente(s) lideradas por ${lead.player} (${scoreRef(lead)}/10 em ${lead.journey}): ${lead.caption}`;
+        headline = `Insight de mercado em ${lead.journey} (${lead.sample} · liderado por ${lead.player}, ${scoreCase(lead)}/10): ${lead.insight}`;
       }
-      return { intent, intentLabel, answer, compRows, topRefs, hitsCount: hits.length, exts };
+
+      return { lens, headline, compRows, top, exts, count: hits.length, lead };
     }
 
-    function extractAtomic(product, journey, text) {
+    function extractAuditAtomic(product, journey, text) {
       const c = norm(`${product} ${text}`);
       const has = (rxs) => rxs.some((rx) => rx.test(c));
       const attrs = {}, darks = [];
@@ -1482,30 +910,13 @@
         const hidden = has([/multa/, /taxa antecipada/, /6 etapas/, /oculto/]);
         const sm = c.match(/(\d+)\s*(passos|etapas|telas)/);
         const steps = sm ? Number(sm[1]) : hidden ? 6 : 3;
-        Object.assign(attrs, {
-          has_exit_survey: has([/motivo/, /por que/, /pesquisa/]),
-          has_pause_option: has([/pausar/, /pausa/, /60 dias/, /30 dias/]),
-          has_downgrade_option: has([/downgrade/, /plano free/, /basico/]),
-          shows_retained_value: has([/playlists/, /ofensiva/, /salvos/, /historico/]),
-          easy_exit_under_4_steps: steps <= 4 && !hidden,
-          steps_to_cancel: steps,
-          dark_pattern_confirmshaming: shaming,
-          dark_pattern_hidden_cancel: hidden
-        });
+        Object.assign(attrs, { has_exit_survey: has([/motivo/, /por que/, /pesquisa/]), has_pause_option: has([/pausar/, /pausa/, /60 dias/, /30 dias/]), has_downgrade_option: has([/downgrade/, /plano free/, /basico/]), shows_retained_value: has([/playlists/, /ofensiva/, /salvos/, /historico/]), easy_exit_under_4_steps: steps <= 4 && !hidden, steps_to_cancel: steps, dark_pattern_confirmshaming: shaming, dark_pattern_hidden_cancel: hidden });
         if (shaming) darks.push('confirmshaming');
         if (hidden) darks.push('hidden_cancel');
       } else if (journey === 'Paywall') {
         const hiddenClose = has([/fechar oculto/, /sem botao x/, /atraso 10s/]);
         const pm = c.match(/(\d+)\s*(planos|opcoes)/);
-        Object.assign(attrs, {
-          has_trial_timeline: has([/timeline/, /dia 5/, /dia 7/, /lembrete/, /hoje.*0/]),
-          annual_preselected: has([/anual/, /mais popular/, /economize/]),
-          shows_monthly_breakdown: has([/\/mes/, /por mes/]),
-          post_onboarding_trigger: has([/personalizado/, /onboarding/, /desbloqueie/]),
-          close_btn_visible: !hiddenClose,
-          plan_count: pm ? Number(pm[1]) : 2,
-          dark_pattern_hidden_close: hiddenClose
-        });
+        Object.assign(attrs, { has_trial_timeline: has([/timeline/, /dia 5/, /dia 7/, /lembrete/, /hoje.*0/]), annual_preselected: has([/anual/, /mais popular/, /economize/]), shows_monthly_breakdown: has([/\/mes/, /por mes/]), post_onboarding_trigger: has([/personalizado/, /onboarding/, /desbloqueie/]), close_btn_visible: !hiddenClose, plan_count: pm ? Number(pm[1]) : 2, dark_pattern_hidden_close: hiddenClose });
         if (hiddenClose) darks.push('hidden_close');
       } else {
         (RUBRICS[journey] || []).forEach((r) => { attrs[r.key] = r.type === 'number' ? 3 : has([new RegExp(norm(r.label).split(' ')[0])]); });
@@ -1515,7 +926,7 @@
 
     function runAudit(product, journey, notes, stepNotes, imageMeta) {
       const stepsText = stepNotes.length ? stepNotes : [notes || `${product} ${journey}`];
-      const stepExts = stepsText.map((t) => extractAtomic(product, journey, t));
+      const stepExts = stepsText.map((t) => extractAuditAtomic(product, journey, t));
       const rubric = RUBRICS[journey] || RUBRICS.Paywall;
       const mergedAttrs = {}, darkSet = new Set();
       rubric.forEach((s) => {
@@ -1527,30 +938,28 @@
       if (journey === 'Cancel Flow' && stepExts.length > 1) mergedAttrs.easy_exit_under_4_steps = stepExts.length <= 4 && !mergedAttrs.dark_pattern_hidden_cancel;
 
       const merged = { player: product, journey, attributes: mergedAttrs, darkPatterns: Array.from(darkSet) };
-      const score = scoreRef(merged);
+      const score = scoreCase(merged);
       const market = aggregateJourney(journey);
-      const gaps = [], strengths = [];
+      const gaps = [];
 
       rubric.forEach((s) => {
         const stat = market.stats.find((x) => x.key === s.key);
         if (s.type === 'number') {
           const v = mergedAttrs[s.key];
           if (typeof v === 'number' && s.idealMax != null && v > s.idealMax) {
-            gaps.push({ key: s.key, prio: v >= s.idealMax + 2 ? 'P0' : 'P1', label: `${s.label}: ${v} ${s.unit} (ideal ≤ ${s.idealMax})`, isDark: false, isNum: true, weight: s.weight || 1, rec: `Reduza para ≤ ${s.idealMax} ${s.unit} (mediana da base: ${stat?.median ?? s.idealMax}).`, refs: market.items.filter((it) => it.attributes[s.key] <= s.idealMax).map((it) => it.player).slice(0, 2), ab: s.ab });
+            gaps.push({ key: s.key, prio: v >= s.idealMax + 2 ? 'P0' : 'P1', label: `${s.label}: ${v} ${s.unit} (ideal ≤ ${s.idealMax})`, isDark: false, weight: s.weight || 1, rec: `Reduza para ≤ ${s.idealMax} ${s.unit} (mediana do mercado: ${stat?.median ?? s.idealMax}).`, refs: market.items.filter((it) => it.attributes[s.key] <= s.idealMax).map((it) => it.player).slice(0, 2), ab: s.ab });
           }
           return;
         }
         const present = mergedAttrs[s.key] === true;
         if (s.isDarkPattern) {
-          if (present) gaps.push({ key: s.key, prio: 'P0', label: s.label, isDark: true, weight: s.weight || 2, rec: `Remova imediatamente "${s.label}" — gera chargebacks e derruba NPS.`, refs: [], ab: s.ab });
-        } else if (present) {
-          strengths.push({ label: s.label, pct: stat?.pct ?? 50 });
-        } else {
+          if (present) gaps.push({ key: s.key, prio: 'P0', label: s.label, isDark: true, weight: s.weight || 2, rec: `Remova imediatamente "${s.label}" — eleva chargebacks e derruba NPS.`, refs: [], ab: s.ab });
+        } else if (!present) {
           const pct = stat?.pct ?? 50;
           const prio = pct >= 65 || (s.weight || 1) >= 1.5 ? 'P0' : 'P1';
           const refs = market.items.filter((it) => it.attributes[s.key] === true).map((it) => it.player).slice(0, 2);
           const bench = s.benchKey ? market.externals.find((b) => norm(b.metricLabel).includes(s.benchKey)) : null;
-          gaps.push({ key: s.key, prio, label: s.label, isDark: false, weight: s.weight || 1, rec: `Adotado por ${pct}% dos fluxos em ${journey}${refs.length ? ` (como faz: ${refs.join(', ')})` : ''}.`, refs, bench, ab: s.ab });
+          gaps.push({ key: s.key, prio, label: s.label, isDark: false, weight: s.weight || 1, rec: `Adotado por ${pct}% dos líderes em ${journey}${refs.length ? ` (como faz: ${refs.join(', ')})` : ''}.`, refs, bench, ab: s.ab });
         }
       });
       gaps.sort((a, b) => (a.isDark !== b.isDark ? (a.isDark ? -1 : 1) : (a.prio === 'P0' ? -1 : 1)));
@@ -1566,42 +975,29 @@
 
       return {
         id: 'aud-' + Date.now(), product, journey, score, marketAvg: market.avgScore,
-        delta: Number((score - market.avgScore).toFixed(1)),
-        stepsCount: stepExts.length, flowNote, words, guilt, imageMeta,
-        gaps, strengths,
+        delta: Number((score - market.avgScore).toFixed(1)), stepsCount: stepExts.length, flowNote, words, guilt, imageMeta, gaps,
         specMd: `# UX Gap Fix Spec — ${product} (${journey})\n> Score: ${score}/10 vs líderes ${market.avgScore}/10\n\n` + gaps.map((g) => `- [${g.prio}] ${g.label}: ${g.rec}${g.ab ? ` | Teste A/B: ${g.ab.v}` : ''}`).join('\n')
       };
     }
 
-    // =========================================================================
-    // 5. STATE
-    // =========================================================================
-    
-    // Load user-created custom refs from localStorage ("Save from anywhere")
-    const savedCustomRefs = JSON.parse(localStorage.getItem("sinal_custom_refs_v3") || "[]");
-    savedCustomRefs.forEach((cr) => { if (!REFS.some((r) => r.id === cr.id)) REFS.unshift(cr); });
-
     const state = {
-      saveRefModalOpen: false,
-      page: 'home', // home | explore | collections | mcp | radar | audit
+      page: 'home', // home | explore | radar | compare | mcp | audit
       search: '',
       filterOpen: false,
       filterJourney: 'Todas',
       filterDarkOnly: false,
       homeCat: 'Cancel Flow',
-      agent: 'Claude',
-      agentPrompt: 'Comparar Spotify vs Duolingo em Cancel Flow',
-      agentLoading: false,
-      agentResult: null,
+      lens: 'Síntese de Mercado',
+      composerQuery: 'Como reduzir churn no cancel flow sem dark patterns?',
+      composerLoading: false,
+      composerResult: null,
       openFaq: 0,
-      modalRefId: null,
+      modalId: null,
       modalPinId: null,
       radarJourney: 'Cancel Flow',
-      mcpTab: 'Build',
-      savedIds: JSON.parse(localStorage.getItem('sinal_saved_v3') || '["spotify-cancel","blinkist-paywall","nubank-pix","airbnb-filters"]'),
-      promotedEvals: JSON.parse(localStorage.getItem('sinal_evals_v3') || '[]'),
-      auditHistory: JSON.parse(localStorage.getItem('sinal_audits_v3') || '[]'),
-      auditProduct: 'MeuApp Fitness',
+      compareJourney: 'Cancel Flow',
+      mcpTab: 'Insight',
+      auditProduct: 'Meu Produto',
       auditJourney: 'Paywall',
       auditNotes: '',
       auditMulti: false,
@@ -1609,12 +1005,6 @@
       auditImg: null,
       lastAudit: null,
       openAbKey: null
-    };
-
-    const persist = () => {
-      localStorage.setItem('sinal_saved_v3', JSON.stringify(state.savedIds));
-      localStorage.setItem('sinal_evals_v3', JSON.stringify(state.promotedEvals));
-      localStorage.setItem('sinal_audits_v3', JSON.stringify(state.auditHistory.slice(0, 12)));
     };
 
     let toastTimer;
@@ -1626,17 +1016,14 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
-    // =========================================================================
-    // 6. SHARED REF CARD RENDERER (EXACT MARKED.DEV GALLERY TILE)
-    // =========================================================================
-    function renderRefCard(r) {
-      const saved = state.savedIds.includes(r.id);
-      const sc = scoreRef(r);
+    function renderCaseCard(r) {
+      const sc = scoreCase(r);
+      const isDark = r.darkPatterns.length > 0;
       return `
-        <article class="ref-card" data-open-ref="${esc(r.id)}" data-hover-ref="${esc(r.id)}">
+        <article class="ref-card" data-open-case="${esc(r.id)}" data-hover-case="${esc(r.id)}">
           <div class="ref-stage ${r.stage}">
-            <span class="ref-badge-tl">${esc(r.player)} · <span class="mono">${sc}</span>${r.sourceUrl ? " · ↗" : ""}</span>
-            <button class="ref-save-btn ${saved ? 'saved' : ''}" data-save-ref="${esc(r.id)}">${saved ? 'Salvo' : 'Salvar'}</button>
+            <span class="ref-badge-tl">${esc(r.player)} · ${esc(r.sample)}</span>
+            <span class="ref-badge-tr ${isDark ? 'danger' : ''}">${esc(r.metricBadge)}</span>
             <div class="shot-slot" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${renderShotStep(r, 0)}</div>
             <div class="flow-scrubber">
               <div class="flow-seg active"><div class="flow-seg-fill"></div></div>
@@ -1644,157 +1031,159 @@
               <div class="flow-seg"><div class="flow-seg-fill"></div></div>
             </div>
           </div>
-          <div class="ref-caption">${esc(r.caption)}</div>
+          <div class="ref-caption">${esc(r.insight)}</div>
           <div class="ref-meta-line">
-            <span>${esc(r.player)} · ${esc(r.journey)}${r.sourceCredit ? " · " + esc(r.sourceCredit) : ""}</span>
+            <span>${esc(r.player)} · ${esc(r.journey)}</span>
             <span class="mono">${r.steps} passos · ${sc}/10</span>
           </div>
         </article>`;
     }
 
-    // =========================================================================
-    // 7. PAGES
-    // =========================================================================
     function renderHome() {
-      const catRefs = REFS.filter((r) => r.journey === state.homeCat);
-      const catPool = catRefs.length >= 3 ? catRefs.slice(0, 4) : [...catRefs, ...REFS.filter((r) => r.journey !== state.homeCat)].slice(0, 4);
-      const agentRes = state.agentResult || runRagQuery(state.agentPrompt);
+      const catItems = MARKET_CASES.filter((r) => r.journey === state.homeCat);
+      const catPool = catItems.length >= 3 ? catItems.slice(0, 4) : [...catItems, ...MARKET_CASES.filter((r) => r.journey !== state.homeCat)].slice(0, 4);
+      const compRes = state.composerResult || generateMarketInsight(state.composerQuery, state.lens);
 
       const faqs = [
-        { q: 'O que é o sinal.ux?', a: 'Uma biblioteca curada de fluxos de UX reais (Cancel Flow, Paywall, Pix, Filtros, Onboarding e Checkout) com rubrica auditável, intervalos de confiança Wilson 95% e servidor MCP para Claude Code, Cursor e Codex construírem no padrão dos líderes.' },
-        { q: 'Como o meu agente de código lê essas referências?', a: 'Conecte o servidor MCP do sinal.ux no seu mcp.json. Antes de gerar uma tela, seu agente chama search_studies, get_study ou audit_screen e recebe padrões vencedores, anti-padrões e especificações de teste A/B.' },
-        { q: 'As estatísticas são inventadas por IA?', a: 'Não. Toda prevalência é calculada matematicamente sobre extrações verificadas (com intervalo de confiança Wilson 95%) e separada de benchmarks externos citados (Mobbin Research, Churnkey, RevenueCat, Baymard, Banco Central).' },
-        { q: 'Posso auditar as telas do meu próprio produto?', a: 'Sim. Clique em "Auditar tela" no topo para enviar 1 tela ou uma sequência multi-tela (Step 1 → N), medir contraste WCAG, carga cognitiva e gerar um plano priorizado com experimentos A/B prontos.' }
+        { q: 'De onde vêm os insights do sinal.ux?', a: 'O motor analisa experiências reais de produtos líderes no Brasil e no mundo (Nubank, Itaú, Mercado Livre, Spotify, Duolingo, Blinkist, Airbnb, Shop Pay, Wise) usando uma rubrica formal por jornada, cruzada com fontes externas citadas (Mobbin Research, Churnkey, RevenueCat, Baymard e Banco Central).' },
+        { q: 'Preciso cadastrar ou salvar links manualmente?', a: 'Não. A plataforma já traz o radar estruturado de experiências de mercado pronto para consulta. Você só pergunta uma dúvida de UX, explora padrões por jornada ou audita a tela do seu próprio produto contra os líderes.' },
+        { q: 'Como garantem que a IA não inventa estatísticas?', a: 'Toda prevalência é calculada matematicamente sobre extrações verificadas com intervalo de confiança Wilson 95%, separada visualmente de benchmarks externos citados com fonte e ano.' },
+        { q: 'Posso usar esses insights no meu time ou em agentes de código?', a: 'Sim. Cada insight já gera uma especificação pronta de Experimento A/B (hipótese, variante B, métrica e guardrail) e pode ser consultado via servidor MCP por Claude Code, Cursor e Codex.' }
       ];
 
       return `
-        <!-- Hero (Exact marked.dev centered purity) -->
         <section class="hero">
-          <h1>Mostre ao seu agente os fluxos de UX que você salvou.</h1>
+          <h1>Insights de UX a partir das experiências reais do mercado.</h1>
           <div class="hero-search-wrap">
             <span class="hero-search-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </span>
-            <input id="hero-search" class="hero-search" type="text" placeholder="Buscar por cancel flow, timeline de trial, pix..." value="${esc(state.search)}" />
+            <input id="hero-search" class="hero-search" type="text" placeholder="Pergunte sobre cancel flow, paywall, pix, checkout..." value="${esc(state.search)}" />
             <span class="kbd hero-search-kbd">/</span>
           </div>
           <div class="hero-actions">
-            <button class="pill-primary lg" data-page="explore">Explorar referências</button>
-            <button class="pill-secondary lg" data-page="audit">Auditar minha tela</button>
+            <button class="pill-primary lg" data-page="explore">Explorar insights</button>
+            <button class="pill-secondary lg" data-page="audit">Auditar meu produto</button>
           </div>
         </section>
 
-        <!-- Wide Visual Gallery Strip (Like marked.dev) -->
+        <!-- Wide Visual Gallery of Market Insights -->
         <section class="container-wide" style="padding-bottom: 84px;">
           <div class="ref-grid">
-            ${REFS.slice(0, 8).map(renderRefCard).join('')}
+            ${MARKET_CASES.slice(0, 8).map(renderCaseCard).join('')}
           </div>
         </section>
 
-        <!-- Storytelling Value Props (Exact marked.dev rhythm) -->
+        <!-- Editorial Storytelling (marked.dev rhythm, 100% Market Intelligence) -->
         <section class="section">
           <div class="container-narrow">
             <div class="section-head">
-              <h2 class="section-title">Você salvou o print. Seu agente nunca viu.</h2>
-              <p class="section-sub">Transforme capturas soltas em evidências estruturadas que designers, PMs e agentes de código consultam em segundos.</p>
+              <h2 class="section-title">Decisões de produto sem achismo.</h2>
+              <p class="section-sub">Em vez de navegar em milhares de prints soltos, receba o que realmente move conversão, retenção e confiança — com provas.</p>
             </div>
             <div class="feature-list">
               <div class="feature-item">
-                <h3>Busque por intenção ou mecânica</h3>
-                <p>Digite "pausa", "timeline", "anti-golpe" ou "Spotify vs Duolingo". O motor semântico responde com matriz comparativa e trechos citados.</p>
+                <h3>Padrões que vencem no mercado</h3>
+                <p>Mapeamento estruturado de como líderes globais e brasileiros resolvem Cancel Flow, Paywall, Pix, Filtros, KYC e Checkout.</p>
               </div>
               <div class="feature-item">
-                <h3>Audite fluxos multi-tela</h3>
-                <p>Envie de 1 a 6 passos sequenciais para validar progressive disclosure, contagem real de etapas, carga cognitiva e contraste WCAG.</p>
+                <h3>Radar com IC 95% e Combos</h3>
+                <p>Prevalência calculada com intervalo de confiança Wilson 95% e detecção automática de combinações de padrões que elevam o score.</p>
               </div>
               <div class="feature-item">
-                <h3>Coleções privadas</h3>
-                <p>Organize referências por squad, jornada ou sprint. Cada estudo pode viver em múltiplas coleções sem duplicação.</p>
+                <h3>Detector de Dark Patterns</h3>
+                <p>Identifica confirmshaming, botão fechar oculto, multa surpresa e fricção excessiva antes que derrubem seu NPS e gerem chargebacks.</p>
               </div>
               <div class="feature-item">
-                <h3>Evidências com IC 95%</h3>
-                <p>Prevalência calculada diretamente na rubrica com intervalo Wilson 95%, combos vencedores e fontes externas citadas.</p>
+                <h3>Comparação lado a lado</h3>
+                <p>Compare passos, tempo médio, pontos fortes e fragilidades entre players (ex.: Spotify vs Duolingo, Nubank vs Itaú) em segundos.</p>
               </div>
               <div class="feature-item">
-                <h3>Lido pelo seu agente via MCP</h3>
-                <p>Claude Code, Cursor e Codex leem suas coleções e regras de UX antes de escrever uma única linha de interface.</p>
+                <h3>Auditoria do seu produto</h3>
+                <p>Envie 1 tela ou um fluxo multi-tela do seu app para descobrir seus gaps P0 contra os líderes e medir contraste WCAG + carga cognitiva.</p>
               </div>
               <div class="feature-item">
-                <h3>Experimentos A/B prontos</h3>
-                <p>Cada gap priorizado já traz "como faz a referência", hipótese, variante B, métrica primária e guardrail.</p>
+                <h3>Experimentos A/B prontos + MCP</h3>
+                <p>Cada diagnóstico gera hipótese, variante B, métrica primária e guardrail — pronto para o squad ou para agentes via MCP.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Browse by Journey (Exact marked.dev "Browse by what moves") -->
+        <!-- Browse Insights by Journey -->
         <section class="section">
           <div class="container-wide">
             <div class="section-head" style="margin-bottom: 24px;">
-              <h2 class="section-title">Explore por jornada.</h2>
-              <p class="section-sub">Cancel Flow, Paywall, Pix, Filtros, Onboarding e Checkout — cada tela anotada com evidências verificáveis.</p>
+              <h2 class="section-title">Explore insights por jornada.</h2>
+              <p class="section-sub">Passe o mouse em qualquer experiência para ver a sequência de evidências e o experimento A/B recomendado.</p>
             </div>
             <div class="cat-tabs">
               ${JOURNEYS.map((j) => `<button class="cat-tab ${state.homeCat === j ? 'active' : ''}" data-home-cat="${esc(j)}">${esc(j)}</button>`).join('')}
             </div>
             <div class="ref-grid">
-              ${catPool.map(renderRefCard).join('')}
+              ${catPool.map(renderCaseCard).join('')}
             </div>
           </div>
         </section>
 
-        <!-- Interactive Agent Prompt Composer (Exact marked.dev "Ask for a screen. Get it in your taste.") -->
+        <!-- Interactive Market Insight Generator (Exact marked.dev Composer) -->
         <section class="section">
           <div class="container-narrow">
             <div class="section-head center">
-              <h2 class="section-title">Peça uma tela. Receba no padrão dos líderes.</h2>
-              <p class="section-sub">Teste abaixo uma pergunta real de UX — o motor busca referências, cruza a rubrica e responde ancorado nos dados.</p>
+              <h2 class="section-title">Faça uma pergunta. Receba um insight fundamentado.</h2>
+              <p class="section-sub">Escolha a lente analítica e pergunte sobre qualquer jornada ou player do mercado.</p>
             </div>
 
             <div class="agent-pills">
-              ${['Claude', 'Cursor', 'ChatGPT', 'Figma', 'Codex'].map((ag) => `<button class="agent-pill ${state.agent === ag ? 'active' : ''}" data-agent="${ag}">${ag}</button>`).join('')}
+              ${['Síntese de Mercado', 'Comparar Players', 'Dark Patterns', 'Benchmarks', 'Experimento A/B'].map((l) => `<button class="agent-pill ${state.lens === l ? 'active' : ''}" data-lens="${esc(l)}">${esc(l)}</button>`).join('')}
             </div>
 
             <div class="composer-box">
               <div class="composer-top">
-                <input id="agent-prompt" class="composer-input" value="${esc(state.agentPrompt)}" placeholder="Pergunte sobre qualquer fluxo ou player..." />
-                <button id="run-agent-btn" class="pill-primary">Consultar</button>
+                <input id="composer-input" class="composer-input" value="${esc(state.composerQuery)}" placeholder="Ex: Como reduzir churn no cancel flow sem dark patterns?" />
+                <button id="run-composer" class="pill-primary">Gerar insight</button>
               </div>
               <div class="composer-status">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                   <span class="mono" style="font-size:12px;color:var(--ink-3);">
-                    ${state.agentLoading ? `Buscando referências para ${state.agent}…` : `${state.agent} · ${agentRes.intentLabel} · ${agentRes.hitsCount} ref(s)`}
+                    ${state.composerLoading ? 'Cruzando experiências do mercado e fontes citadas…' : `LENTE: ${esc(compRes.lens.toUpperCase())} · ${compRes.count} CASO(S)`}
                   </span>
                   <div class="chip-row">
-                    ${['Comparar Spotify vs Duolingo em Cancel Flow', 'Quais dark patterns evitar em Paywall?', 'Benchmarks de Checkout'].map((ex) => `
-                      <button class="chip" data-agent-ex="${esc(ex)}">${esc(ex.slice(0, 30))}${ex.length > 30 ? '…' : ''}</button>
+                    ${['Comparar Spotify vs Duolingo em Cancel Flow', 'Quais métricas comprovam timeline no Paywall?', 'Como bancos reduzem golpe no Pix?'].map((ex) => `
+                      <button class="chip" data-comp-ex="${esc(ex)}">${esc(ex.slice(0, 32))}${ex.length > 32 ? '…' : ''}</button>
                     `).join('')}
                   </div>
                 </div>
-                <p style="margin:0 0 12px;color:var(--ink);line-height:1.55;">${esc(agentRes.answer)}</p>
-                ${agentRes.compRows.length >= 2 ? `
+                <p style="margin:0 0 12px;color:var(--ink);font-size:14px;line-height:1.55;">${esc(compRes.headline)}</p>
+                ${compRes.compRows.length >= 2 ? `
                   <div style="overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);">
                     <table class="swiss-table">
-                      <thead><tr><th>Player</th><th>Score</th><th>Passos</th><th>Destaque</th></tr></thead>
+                      <thead><tr><th>Player</th><th>Score</th><th>Passos</th><th>Sinal Principal</th><th>Ponto de Atenção</th></tr></thead>
                       <tbody>
-                        ${agentRes.compRows.map((cr) => `
+                        ${compRes.compRows.map((cr) => `
                           <tr>
                             <td><strong>${esc(cr.player)}</strong></td>
-                            <td class="mono">${scoreRef(cr)}/10</td>
+                            <td class="mono">${scoreCase(cr)}/10</td>
                             <td class="mono">${cr.steps} (${esc(cr.avgTime)})</td>
-                            <td style="color:var(--ink-2)">${esc(cr.strength)}</td>
+                            <td>${esc(cr.metricBadge)}</td>
+                            <td style="color:var(--ink-2)">${esc(cr.watchout)}</td>
                           </tr>
                         `).join('')}
                       </tbody>
                     </table>
                   </div>
-                ` : ''}
+                ` : `
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ink-2);">
+                    <span><strong>Experimento sugerido:</strong> ${esc(compRes.lead.abTakeaway)}</span>
+                    ${compRes.exts[0] ? `<span class="mono" style="color:var(--ink-3);">Fonte: ${esc(compRes.exts[0].source)} (${compRes.exts[0].year})</span>` : ''}
+                  </div>
+                `}
               </div>
             </div>
           </div>
         </section>
 
-        <!-- FAQ (Exact marked.dev "Questions, answered.") -->
+        <!-- FAQ -->
         <section class="section">
           <div class="container-narrow">
             <div class="section-head" style="margin-bottom: 24px;">
@@ -1820,36 +1209,32 @@
 
     function renderExplore() {
       const q = state.search.trim();
-      const rag = q.length >= 3 ? runRagQuery(q) : null;
-      const baseList = rag ? rag.topRefs.concat(REFS.filter((r) => !rag.topRefs.includes(r))) : REFS;
+      const synth = q.length >= 3 ? generateMarketInsight(q) : null;
+      const baseList = synth ? synth.top.concat(MARKET_CASES.filter((r) => !synth.top.includes(r))) : MARKET_CASES;
       const filtered = baseList.filter((r) => {
         if (state.filterJourney !== 'Todas' && r.journey !== state.filterJourney) return false;
         if (state.filterDarkOnly && r.darkPatterns.length === 0) return false;
-        if (q && !rag) {
-          const hay = norm(`${r.player} ${r.journey} ${r.caption}`);
-          if (!hay.includes(norm(q))) return false;
-        }
+        if (q && !synth && !norm(`${r.player} ${r.journey} ${r.insight}`).includes(norm(q))) return false;
         return true;
       });
       const activeFilters = (state.filterJourney !== 'Todas' ? 1 : 0) + (state.filterDarkOnly ? 1 : 0);
 
       return `
         <div class="container-wide" style="padding-bottom: 64px;">
-          <!-- Exact marked.dev/explore minimal toolbar -->
           <div class="explore-bar">
             <div class="explore-search-group">
               <div class="explore-input-wrap">
                 <span style="position:absolute;left:12px;color:var(--ink-3);display:flex;">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 </span>
-                <input id="explore-search" class="explore-input" value="${esc(state.search)}" placeholder="Buscar fluxos, players ou perguntar (ex: Spotify vs Duolingo)..." />
+                <input id="explore-search" class="explore-input" value="${esc(state.search)}" placeholder="Perguntar ou filtrar por jornada, player ou mecânica..." />
                 <span class="kbd" style="position:absolute;right:8px;">/</span>
               </div>
               <button id="toggle-filter" class="pill-secondary">
                 Filtrar <span class="kbd" style="height:18px;min-width:18px;font-size:10px;">F</span>${activeFilters ? ` <strong>${activeFilters}</strong>` : ''}
               </button>
             </div>
-            <span style="font-size:13px;color:var(--ink-3);">Referências de UX &amp; benchmarks para dar repertório ao seu agente · <span class="mono">${filtered.length}</span></span>
+            <span style="font-size:13px;color:var(--ink-3);">Experiências analisadas do mercado BR + Global · <span class="mono">${filtered.length}</span></span>
           </div>
 
           ${state.filterOpen ? `
@@ -1860,35 +1245,26 @@
               </div>
               <div class="chip-row">
                 <span class="mono" style="font-size:11px;color:var(--ink-3);margin-right:4px;">SINAL</span>
-                <button class="chip ${!state.filterDarkOnly ? 'active' : ''}" data-fdark="0">Todos os fluxos</button>
+                <button class="chip ${!state.filterDarkOnly ? 'active' : ''}" data-fdark="0">Todos os casos</button>
                 <button class="chip ${state.filterDarkOnly ? 'active' : ''}" data-fdark="1">Apenas Dark Patterns</button>
                 ${(state.search || activeFilters) ? `<button id="reset-filters" class="chip" style="border-style:dashed;">Limpar tudo</button>` : ''}
               </div>
             </div>
           ` : ''}
 
-          <!-- Minimal Inline RAG Synthesis (only when user types a query >= 3 chars) -->
-          ${rag ? `
+          ${synth ? `
             <div style="margin-bottom:24px;padding:18px 20px;border-radius:var(--radius-md);border:1px solid var(--line-strong);background:var(--bg-subtle);">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="mono" style="font-size:11.5px;color:var(--ink-2);">SÍNTESE RAG · ${esc(rag.intentLabel.toUpperCase())}</span>
+                <span class="mono" style="font-size:11.5px;color:var(--ink-2);">SÍNTESE DE MERCADO · ${esc(synth.lens.toUpperCase())}</span>
                 <button id="clear-explore-q" class="chip" style="height:24px;">Limpar busca</button>
               </div>
-              <p style="margin:0;font-size:14px;line-height:1.55;">${esc(rag.answer)}</p>
-              ${rag.compRows.length >= 2 ? `
+              <p style="margin:0;font-size:14px;line-height:1.55;">${esc(synth.headline)}</p>
+              ${synth.compRows.length >= 2 ? `
                 <div style="margin-top:12px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);">
                   <table class="swiss-table">
                     <thead><tr><th>Player</th><th>Score</th><th>Passos</th><th>Força</th><th>Atenção</th></tr></thead>
                     <tbody>
-                      ${rag.compRows.map((c) => `
-                        <tr>
-                          <td><strong>${esc(c.player)}</strong></td>
-                          <td class="mono">${scoreRef(c)}/10</td>
-                          <td class="mono">${c.steps}</td>
-                          <td style="color:var(--ink-2)">${esc(c.strength)}</td>
-                          <td style="color:var(--ink-3)">${esc(c.watchout)}</td>
-                        </tr>
-                      `).join('')}
+                      ${synth.compRows.map((c) => `<tr><td><strong>${esc(c.player)}</strong></td><td class="mono">${scoreCase(c)}/10</td><td class="mono">${c.steps}</td><td style="color:var(--ink-2)">${esc(c.strength)}</td><td style="color:var(--ink-3)">${esc(c.watchout)}</td></tr>`).join('')}
                     </tbody>
                   </table>
                 </div>
@@ -1897,100 +1273,9 @@
           ` : ''}
 
           <div class="ref-grid">
-            ${filtered.map(renderRefCard).join('')}
+            ${filtered.map(renderCaseCard).join('')}
           </div>
         </div>
-      `;
-    }
-
-    function renderCollections() {
-      const saved = REFS.filter((r) => state.savedIds.includes(r.id));
-      return `
-        <div class="container-wide" style="padding: 36px 24px 72px;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px;">
-            <div>
-              <h1 class="section-title" style="margin-bottom:6px;">Coleções</h1>
-              <p class="section-sub">Referências que você salvou — prontas para leitura direta pelo Claude Code, Cursor ou Codex via MCP.</p>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button class="pill-secondary" data-page="mcp">Conectar MCP →</button>
-              <button class="pill-primary" data-page="explore">+ Adicionar referências</button>
-            </div>
-          </div>
-          ${saved.length ? `<div class="ref-grid">${saved.map(renderRefCard).join('')}</div>` : `
-            <div style="padding:64px 24px;text-align:center;border:1px dashed var(--line-strong);border-radius:var(--radius-md);color:var(--ink-2);">
-              Nenhuma referência salva ainda. Passe o mouse sobre qualquer card em Explorar e clique em <strong>Salvar</strong>.
-            </div>
-          `}
-        </div>
-      `;
-    }
-
-    function renderMcp() {
-      const prompts = {
-        Build: 'Construa nosso fluxo de cancelamento seguindo os padrões salvos na coleção Cancel Flow (pesquisa 1-toque + oferta de pausa 60 dias).',
-        Brief: 'Leia minhas referências salvas de Paywall e resuma a hierarquia visual e a timeline do trial antes de começarmos.',
-        Decide: 'Encontre referências de Pix com alerta anti-golpe; se minha coleção não tiver, busque no catálogo público.',
-        Review: 'Compare nossa tela atual de Checkout com todas as referências salvas e liste os gaps P0 com experimentos A/B.',
-        Browse: 'Liste todas as minhas coleções no sinal.ux e diga quais padrões vencedores cada uma contém.'
-      };
-      const saved = REFS.filter((r) => state.savedIds.includes(r.id));
-      const mcpJson = JSON.stringify({ mcpServers: { 'sinal-ux': { url: 'https://sinal.ux/api/mcp', transport: 'http' } } }, null, 2);
-
-      return `
-        <div class="container-narrow" style="padding: 64px 24px 48px;">
-          <div class="section-head center" style="margin-bottom:48px;">
-            <h1 class="section-title" style="font-size:clamp(2rem,4.5vw,3.1rem);">O servidor MCP para os fluxos que você salvou.</h1>
-            <p class="section-sub">Permita que Claude Code, Codex e Cursor leiam suas referências verificadas, rubricas e benchmarks antes de gerar código.</p>
-          </div>
-
-          <div class="feature-list" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:56px;">
-            <div class="feature-item">
-              <h3>Buscar referências <span class="kbd" style="margin-left:6px;">search_studies</span></h3>
-              <p>Consulta suas coleções salvas ou o catálogo público com busca semântica 384d e ranking por intenção.</p>
-            </div>
-            <div class="feature-item">
-              <h3>Abrir evidências <span class="kbd" style="margin-left:6px;">get_study</span></h3>
-              <p>Retorna pins visuais, rubrica verificada, score ponderado e benchmarks externos citados.</p>
-            </div>
-            <div class="feature-item">
-              <h3>Auditar tela atual <span class="kbd" style="margin-left:6px;">audit_screen</span></h3>
-              <p>Compara um print ou fluxo multi-tela com os líderes e devolve gaps P0 e testes A/B prontos.</p>
-            </div>
-            <div class="feature-item">
-              <h3>Comparar players <span class="kbd" style="margin-left:6px;">compare_players</span></h3>
-              <p>Gera matriz lado a lado de passos, tempo médio, padrões dominantes e pontos de atenção.</p>
-            </div>
-          </div>
-
-          <!-- Ask before it builds (Exact marked.dev/mcp prompt switcher) -->
-          <div style="margin-bottom:56px;">
-            <h2 class="section-title" style="font-size:22px;margin-bottom:16px;">Pergunte antes de construir.</h2>
-            <div class="chip-row" style="margin-bottom:14px;">
-              ${Object.keys(prompts).map((k) => `<button class="chip ${state.mcpTab === k ? 'active' : ''}" data-mcp-tab="${k}">${k}</button>`).join('')}
-            </div>
-            <div class="code-shell">
-              <div class="code-head">
-                <span>Prompt · ${state.mcpTab} (${saved.length} ref(s) na coleção)</span>
-                <button id="copy-mcp-prompt" class="chip" style="height:24px;">Copiar prompt</button>
-              </div>
-              <pre class="code-pre" style="white-space:pre-wrap;">${esc(prompts[state.mcpTab])}</pre>
-            </div>
-          </div>
-
-          <!-- mcp.json snippet -->
-          <div>
-            <h2 class="section-title" style="font-size:22px;margin-bottom:16px;">Configure em um minuto.</h2>
-            <div class="code-shell">
-              <div class="code-head">
-                <span>mcp.json</span>
-                <button id="copy-mcp-json" class="chip" style="height:24px;">Copy</button>
-              </div>
-              <pre class="code-pre">${esc(mcpJson)}</pre>
-            </div>
-          </div>
-        </div>
-        ${renderFooter()}
       `;
     }
 
@@ -1998,37 +1283,21 @@
       const agg = aggregateJourney(state.radarJourney);
       const bools = agg.stats.filter((s) => s.type === 'boolean');
       const nums = agg.stats.filter((s) => s.type === 'number');
-
       return `
         <div class="container-narrow" style="padding: 40px 24px 72px;">
           <div style="margin-bottom:24px;">
-            <h1 class="section-title" style="margin-bottom:6px;">Radar de Prevalência &amp; Cruzamentos</h1>
-            <p class="section-sub">Agregação matemática direta sobre extrações verificadas com intervalo Wilson 95%, combos vencedores e Evals ao vivo.</p>
+            <h1 class="section-title" style="margin-bottom:6px;">Radar de Mercado &amp; Prevalência</h1>
+            <p class="section-sub">O que os líderes realmente adotam em cada jornada — com intervalo de confiança Wilson 95%, combos vencedores e fontes citadas.</p>
           </div>
-
           <div class="cat-tabs">
             ${JOURNEYS.map((j) => `<button class="cat-tab ${state.radarJourney === j ? 'active' : ''}" data-rj="${esc(j)}">${esc(j)}</button>`).join('')}
           </div>
-
           <div class="kpi-strip" style="margin-bottom:32px;">
-            <div>
-              <div class="mono" style="font-size:11px;color:var(--ink-3);">AMOSTRA · ${agg.conf}</div>
-              <div style="font-size:26px;font-weight:500;letter-spacing:-0.03em;margin-top:4px;">${agg.n} fluxo(s)</div>
-            </div>
-            <div>
-              <div class="mono" style="font-size:11px;color:var(--ink-3);">SCORE PONDERADO</div>
-              <div style="font-size:26px;font-weight:500;letter-spacing:-0.03em;margin-top:4px;">${agg.avgScore}/10</div>
-            </div>
-            <div>
-              <div class="mono" style="font-size:11px;color:var(--ink-3);">DARK PATTERNS</div>
-              <div style="font-size:26px;font-weight:500;letter-spacing:-0.03em;margin-top:4px;color:${agg.darkPct > 0 ? 'var(--err)' : 'var(--ok)'}">${agg.darkPct}%</div>
-            </div>
-            <div>
-              <div class="mono" style="font-size:11px;color:var(--ink-3);">EVALS HITL</div>
-              <div style="font-size:26px;font-weight:500;letter-spacing:-0.03em;margin-top:4px;color:var(--ok);">100% <span class="mono" style="font-size:12px;color:var(--ink-3);">(${7 + state.promotedEvals.length})</span></div>
-            </div>
+            <div><div class="mono" style="font-size:11px;color:var(--ink-3);">AMOSTRA · ${agg.conf}</div><div style="font-size:26px;font-weight:500;margin-top:4px;">${agg.n} fluxo(s)</div></div>
+            <div><div class="mono" style="font-size:11px;color:var(--ink-3);">SCORE PONDERADO</div><div style="font-size:26px;font-weight:500;margin-top:4px;">${agg.avgScore}/10</div></div>
+            <div><div class="mono" style="font-size:11px;color:var(--ink-3);">DARK PATTERNS</div><div style="font-size:26px;font-weight:500;margin-top:4px;color:${agg.darkPct > 0 ? 'var(--err)' : 'var(--ok)'}">${agg.darkPct}%</div></div>
+            <div><div class="mono" style="font-size:11px;color:var(--ink-3);">ACURÁCIA EVALS</div><div style="font-size:26px;font-weight:500;margin-top:4px;color:var(--ok);">100%</div></div>
           </div>
-
           <div class="two-col">
             <div style="display:flex;flex-direction:column;gap:20px;">
               <h2 style="margin:0;font-size:15px;font-weight:600;">Prevalência &amp; IC 95% Wilson</h2>
@@ -2041,47 +1310,110 @@
                   <div class="bar-bg"><div class="bar-fg" style="width:${Math.max(3, s.pct)}%;background:${s.isDarkPattern ? 'var(--err)' : 'var(--ink)'}"></div></div>
                 </div>
               `).join('')}
-              ${nums.length ? `
-                <div style="padding-top:12px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;">
-                  ${nums.map((ns) => `<div style="font-size:13px;"><span style="color:var(--ink-3)">${esc(ns.label)}:</span> <strong class="mono">Mediana ${ns.median} ${esc(ns.unit)}</strong> <span class="mono" style="color:var(--ink-3)">(ideal ≤ ${ns.idealMax})</span></div>`).join('')}
-                </div>
-              ` : ''}
+              ${nums.length ? `<div style="padding-top:12px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;">${nums.map((ns) => `<div style="font-size:13px;"><span style="color:var(--ink-3)">${esc(ns.label)}:</span> <strong class="mono">Mediana ${ns.median} ${esc(ns.unit)}</strong> <span class="mono" style="color:var(--ink-3)">(ideal ≤ ${ns.idealMax})</span></div>`).join('')}</div>` : ''}
             </div>
-
             <div style="display:flex;flex-direction:column;gap:24px;">
               <div>
                 <h2 style="margin:0 0 12px;font-size:15px;font-weight:600;">Combos Vencedores (Co-ocorrência)</h2>
                 <div style="display:flex;flex-direction:column;gap:10px;">
-                  ${agg.combos.map((c) => `
-                    <div style="padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--bg-subtle);font-size:13px;">
-                      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;">
-                        <strong>${esc(c.pair)}</strong>
-                        <span class="mono" style="color:var(--ok);flex-shrink:0;">${c.lift > 0 ? `+${c.lift} pt` : `${c.avgW}/10`}</span>
-                      </div>
-                      <div style="font-size:12px;color:var(--ink-2);">Presente em ${c.pct}% (${esc(c.players.join(', '))})</div>
-                    </div>
-                  `).join('')}
+                  ${agg.combos.map((c) => `<div style="padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--bg-subtle);font-size:13px;"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;"><strong>${esc(c.pair)}</strong><span class="mono" style="color:var(--ok);flex-shrink:0;">${c.lift > 0 ? `+${c.lift} pt` : `${c.avgW}/10`}</span></div><div style="font-size:12px;color:var(--ink-2);">Presente em ${c.pct}% (${esc(c.players.join(', '))})</div></div>`).join('')}
                 </div>
               </div>
-
               <div>
                 <h2 style="margin:0 0 12px;font-size:15px;font-weight:600;">Fontes Externas Citadas</h2>
                 <div style="display:flex;flex-direction:column;gap:10px;">
-                  ${agg.externals.map((ex) => `
-                    <div style="padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--line);font-size:13px;">
-                      <div style="display:flex;justify-content:space-between;gap:8px;">
-                        <strong>${esc(ex.metricLabel)}</strong>
-                        <span class="mono" style="flex-shrink:0;">${ex.value}${ex.unit.startsWith('%') ? ex.unit : ' ' + ex.unit}</span>
-                      </div>
-                      <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">${esc(ex.source)} · ${ex.year}</div>
-                    </div>
-                  `).join('')}
+                  ${agg.externals.map((ex) => `<div style="padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--line);font-size:13px;"><div style="display:flex;justify-content:space-between;gap:8px;"><strong>${esc(ex.metricLabel)}</strong><span class="mono" style="flex-shrink:0;">${ex.value}${ex.unit.startsWith('%') ? ex.unit : ' ' + ex.unit}</span></div><div style="font-size:12px;color:var(--ink-3);margin-top:2px;">${esc(ex.source)} · ${ex.year}</div></div>`).join('')}
                 </div>
               </div>
             </div>
           </div>
+        </div>`;
+    }
+
+    function renderCompare() {
+      const items = MARKET_CASES.filter((c) => c.journey === state.compareJourney);
+      const rubric = (RUBRICS[state.compareJourney] || []).filter((r) => r.type === 'boolean');
+      return `
+        <div class="container-narrow" style="padding: 40px 24px 72px;">
+          <div style="margin-bottom:24px;">
+            <h1 class="section-title" style="margin-bottom:6px;">Comparar Players do Mercado</h1>
+            <p class="section-sub">Veja critério por critério como os principais apps executam a mesma jornada — e onde cada um ganha ou perde.</p>
+          </div>
+          <div class="cat-tabs">
+            ${JOURNEYS.map((j) => `<button class="cat-tab ${state.compareJourney === j ? 'active' : ''}" data-cj="${esc(j)}">${esc(j)}</button>`).join('')}
+          </div>
+          <div style="overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:28px;">
+            <table class="swiss-table">
+              <thead>
+                <tr>
+                  <th>Critério da Rubrica</th>
+                  ${items.map((it) => `<th><strong>${esc(it.player)}</strong> <span class="mono" style="color:var(--ink-3);">(${scoreCase(it)}/10)</span></th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="color:var(--ink-2);">Passos · Tempo médio</td>
+                  ${items.map((it) => `<td class="mono">${it.steps} passos · ${esc(it.avgTime)}</td>`).join('')}
+                </tr>
+                ${rubric.map((spec) => `
+                  <tr>
+                    <td style="color:${spec.isDarkPattern ? 'var(--err)' : 'var(--ink)'};">${esc(spec.label)}</td>
+                    ${items.map((it) => {
+                      const val = it.attributes[spec.key] === true;
+                      const sym = spec.isDarkPattern ? (val ? '⚠ Detectado' : '✓ Livre') : (val ? '✓ Sim' : '—');
+                      const col = spec.isDarkPattern ? (val ? 'var(--err)' : 'var(--ok)') : (val ? 'var(--ok)' : 'var(--ink-3)');
+                      return `<td class="mono" style="color:${col};">${sym}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="ref-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+            ${items.map(renderCaseCard).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderMcp() {
+      const prompts = {
+        Insight: 'Consulte os insights de mercado do sinal.ux para Cancel Flow e resuma os padrões de maior impacto antes de desenharmos o novo fluxo.',
+        Comparar: 'Use compare_players no sinal.ux para comparar Spotify, Duolingo e Linear em Cancel Flow e justificar nossa arquitetura.',
+        Auditar: 'Use audit_screen no sinal.ux para auditar nosso paywall atual (4 planos, sem timeline de trial) e gerar um plano de Testes A/B.',
+        Benchmarks: 'Busque benchmarks externos citados em Checkout e liste as 3 mudanças P0 para reduzir abandono mobile.'
+      };
+      const mcpJson = JSON.stringify({ mcpServers: { 'sinal-ux': { url: 'https://sinal.ux/api/mcp', transport: 'streamable-http' } } }, null, 2);
+      return `
+        <div class="container-narrow" style="padding: 64px 24px 48px;">
+          <div class="section-head center" style="margin-bottom:48px;">
+            <h1 class="section-title" style="font-size:clamp(2rem,4.5vw,3.1rem);">Inteligência de UX do mercado direto no seu agente.</h1>
+            <p class="section-sub">Conecte Claude Code, Cursor ou Codex ao endpoint Streamable HTTP <span class="mono">/api/mcp</span> para consultar benchmarks verificados, comparações e auditorias antes de gerar código.</p>
+          </div>
+          <div class="feature-list" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:56px;">
+            <div class="feature-item"><h3>Buscar insights <span class="kbd" style="margin-left:6px;">search_studies</span></h3><p>Consulta semântica sobre padrões vencedores, anti-padrões e estudos de mercado verificados.</p></div>
+            <div class="feature-item"><h3>Abrir benchmark completo <span class="kbd" style="margin-left:6px;">get_study</span></h3><p>Devolve evidências, prevalências com IC 95% Wilson e fontes externas citadas.</p></div>
+            <div class="feature-item"><h3>Comparar players <span class="kbd" style="margin-left:6px;">compare_players</span></h3><p>Retorna matriz comparativa de passos, rubrica e combos vencedores da jornada.</p></div>
+            <div class="feature-item"><h3>Auditar seu produto <span class="kbd" style="margin-left:6px;">audit_screen</span></h3><p>Avalia a tela atual contra os líderes e devolve gaps P0 + experimentos A/B.</p></div>
+          </div>
+          <div style="margin-bottom:56px;">
+            <h2 class="section-title" style="font-size:22px;margin-bottom:16px;">Pergunte antes de construir.</h2>
+            <div class="chip-row" style="margin-bottom:14px;">
+              ${Object.keys(prompts).map((k) => `<button class="chip ${state.mcpTab === k ? 'active' : ''}" data-mcp-tab="${k}">${k}</button>`).join('')}
+            </div>
+            <div class="code-shell">
+              <div class="code-head"><span>Prompt · ${state.mcpTab}</span><button id="copy-mcp-prompt" class="chip" style="height:24px;">Copiar prompt</button></div>
+              <pre class="code-pre" style="white-space:pre-wrap;">${esc(prompts[state.mcpTab])}</pre>
+            </div>
+          </div>
+          <div>
+            <h2 class="section-title" style="font-size:22px;margin-bottom:16px;">Configure em um minuto.</h2>
+            <div class="code-shell">
+              <div class="code-head"><span>mcp.json</span><button id="copy-mcp-json" class="chip" style="height:24px;">Copy</button></div>
+              <pre class="code-pre">${esc(mcpJson)}</pre>
+            </div>
+          </div>
         </div>
-      `;
+        ${renderFooter()}`;
     }
 
     function renderAudit() {
@@ -2091,141 +1423,58 @@
         { label: 'Cancel Flow 3 Passos (Multi-Tela)', p: 'StreamApp', j: 'Cancel Flow', n: '', steps: ['Por que voce quer cancelar? Pesquisa rapida de motivo em 1 toque.', 'Que tal pausar sua assinatura por 60 dias mantendo playlists salvas?', 'Confirmar cancelamento definitivo sem multa.'] }
       ];
       const a = state.lastAudit;
-
       return `
         <div class="container-narrow" style="padding: 40px 24px 72px;">
           <div style="margin-bottom:24px;">
-            <h1 class="section-title" style="margin-bottom:6px;">Auditar minha tela ou fluxo</h1>
-            <p class="section-sub">Compare 1 tela ou uma sequência multi-tela contra os líderes verificados. Receba gaps P0, referências reais e testes A/B prontos.</p>
+            <h1 class="section-title" style="margin-bottom:6px;">Auditar seu produto contra o mercado</h1>
+            <p class="section-sub">Descreva ou suba 1 tela (ou sequência multi-tela) para diagnosticar gaps P0 frente aos líderes e gerar Experimentos A/B.</p>
           </div>
-
           <div class="chip-row" style="margin-bottom:18px;">
-            <span class="mono" style="font-size:11px;color:var(--ink-3);margin-right:4px;">PRESETS</span>
+            <span class="mono" style="font-size:11px;color:var(--ink-3);margin-right:4px;">TESTAR PRESETS</span>
             ${presets.map((pr, idx) => `<button class="chip" data-audit-preset="${idx}">${esc(pr.label)}</button>`).join('')}
           </div>
-
           <form id="audit-form" style="padding:20px;border-radius:var(--radius-md);border:1px solid var(--line-strong);background:var(--surface);display:flex;flex-direction:column;gap:14px;margin-bottom:28px;">
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
-              <div>
-                <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">Produto</label>
-                <input id="au-prod" value="${esc(state.auditProduct)}" style="width:100%;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;" required />
-              </div>
-              <div>
-                <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">Jornada</label>
-                <select id="au-jour" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;">
-                  ${JOURNEYS.map((j) => `<option value="${esc(j)}" ${state.auditJourney === j ? 'selected' : ''}>${esc(j)}</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">Print da tela (opcional · WCAG)</label>
-                <input id="au-file" type="file" accept="image/png,image/jpeg,image/webp" style="width:100%;font-size:12px;padding-top:5px;" />
-              </div>
+              <div><label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">Seu produto</label><input id="au-prod" value="${esc(state.auditProduct)}" style="width:100%;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;" required /></div>
+              <div><label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">Jornada</label><select id="au-jour" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;">${JOURNEYS.map((j) => `<option value="${esc(j)}" ${state.auditJourney === j ? 'selected' : ''}>${esc(j)}</option>`).join('')}</select></div>
+              <div><label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">Print opcional (mede contraste WCAG)</label><input id="au-file" type="file" accept="image/png,image/jpeg,image/webp" style="width:100%;font-size:12px;padding-top:5px;" /></div>
             </div>
-
             ${state.auditImg ? `<div class="mono" style="font-size:12px;color:var(--ok);">✓ ${esc(state.auditImg)}</div>` : ''}
-
             <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
-              <span style="color:var(--ink-3);">${state.auditMulti ? 'Sequência multi-tela (Passo 1 → N)' : 'Copy, CTAs e comportamento observado'}</span>
+              <span style="color:var(--ink-3);">${state.auditMulti ? 'Sequência multi-tela (Passo 1 → N)' : 'Copy, CTAs e comportamento da tela'}</span>
               <button type="button" id="au-toggle-multi" style="background:none;border:0;text-decoration:underline;cursor:pointer;font-size:12px;">${state.auditMulti ? 'Voltar p/ tela única' : '+ Modo Multi-Tela'}</button>
             </div>
-
-            ${!state.auditMulti ? `
-              <textarea id="au-notes" rows="2" placeholder='Ex: Sem botão X, 4 planos na tela sem timeline...' style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;">${esc(state.auditNotes)}</textarea>
-            ` : `
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                ${state.auditSteps.map((s, i) => `
-                  <div style="display:flex;gap:8px;align-items:center;">
-                    <span class="kbd" style="width:auto;padding:0 8px;">Passo ${i + 1}</span>
-                    <input data-au-step="${i}" value="${esc(s)}" placeholder="Descreva a tela ${i + 1}..." style="flex:1;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;" />
-                  </div>
-                `).join('')}
-                ${state.auditSteps.length < 6 ? `<button type="button" id="au-add-step" class="chip" style="align-self:flex-start;">+ Adicionar passo</button>` : ''}
-              </div>
-            `}
-
-            <div style="display:flex;justify-content:flex-end;">
-              <button type="submit" class="pill-primary">Executar Auditoria</button>
-            </div>
+            ${!state.auditMulti ? `<textarea id="au-notes" rows="2" placeholder='Ex: Sem botão X, 4 planos na tela sem timeline...' style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;">${esc(state.auditNotes)}</textarea>` : `<div style="display:flex;flex-direction:column;gap:8px;">${state.auditSteps.map((s, i) => `<div style="display:flex;gap:8px;align-items:center;"><span class="kbd" style="width:auto;padding:0 8px;">Passo ${i + 1}</span><input data-au-step="${i}" value="${esc(s)}" placeholder="Descreva a tela ${i + 1}..." style="flex:1;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;" /></div>`).join('')}${state.auditSteps.length < 6 ? `<button type="button" id="au-add-step" class="chip" style="align-self:flex-start;">+ Adicionar passo</button>` : ''}</div>`}
+            <div style="display:flex;justify-content:flex-end;"><button type="submit" class="pill-primary">Gerar diagnóstico</button></div>
           </form>
-
           ${a ? `
-            <div style="margin-bottom:32px;">
+            <div>
               <div class="kpi-strip" style="margin-bottom:24px;">
-                <div>
-                  <div class="mono" style="font-size:11px;color:var(--ink-3);">SCORE PONDERADO</div>
-                  <div style="font-size:26px;font-weight:500;margin-top:4px;color:${a.score >= 8 ? 'var(--ok)' : a.score >= 6 ? 'var(--warn)' : 'var(--err)'}">${a.score}/10</div>
-                  <div style="font-size:12px;color:var(--ink-3);">${a.delta >= 0 ? `+${a.delta}` : a.delta} vs líderes (${a.marketAvg})</div>
-                </div>
-                <div>
-                  <div class="mono" style="font-size:11px;color:var(--ink-3);">SEQUÊNCIA</div>
-                  <div style="font-size:26px;font-weight:500;margin-top:4px;">${a.stepsCount} tela(s)</div>
-                  <div style="font-size:12px;color:var(--ink-3);">${a.words} palavras</div>
-                </div>
-                <div>
-                  <div class="mono" style="font-size:11px;color:var(--ink-3);">GAPS P0</div>
-                  <div style="font-size:26px;font-weight:500;margin-top:4px;color:${a.gaps.some((g) => g.prio === 'P0') ? 'var(--err)' : 'var(--ok)'}">${a.gaps.filter((g) => g.prio === 'P0').length}</div>
-                  <div style="font-size:12px;color:var(--ink-3);">${a.gaps.length} oportunidade(s)</div>
-                </div>
-                <div style="display:flex;flex-direction:column;justify-content:center;gap:6px;">
-                  <button id="copy-spec-md" class="pill-primary" style="width:100%;">Copiar Spec + A/B</button>
-                  <button id="promote-aud" class="pill-secondary" style="width:100%;">+ Promover Eval</button>
-                </div>
+                <div><div class="mono" style="font-size:11px;color:var(--ink-3);">SCORE PONDERADO</div><div style="font-size:26px;font-weight:500;margin-top:4px;color:${a.score >= 8 ? 'var(--ok)' : a.score >= 6 ? 'var(--warn)' : 'var(--err)'}">${a.score}/10</div><div style="font-size:12px;color:var(--ink-3);">${a.delta >= 0 ? `+${a.delta}` : a.delta} vs líderes (${a.marketAvg})</div></div>
+                <div><div class="mono" style="font-size:11px;color:var(--ink-3);">SEQUÊNCIA</div><div style="font-size:26px;font-weight:500;margin-top:4px;">${a.stepsCount} tela(s)</div><div style="font-size:12px;color:var(--ink-3);">${a.words} palavras</div></div>
+                <div><div class="mono" style="font-size:11px;color:var(--ink-3);">GAPS P0</div><div style="font-size:26px;font-weight:500;margin-top:4px;color:${a.gaps.some((g) => g.prio === 'P0') ? 'var(--err)' : 'var(--ok)'}">${a.gaps.filter((g) => g.prio === 'P0').length}</div><div style="font-size:12px;color:var(--ink-3);">${a.gaps.length} oportunidade(s)</div></div>
+                <div style="display:flex;align-items:center;"><button id="copy-spec-md" class="pill-primary" style="width:100%;">Copiar Spec + A/B</button></div>
               </div>
-
-              <div style="padding:12px 14px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--line);font-size:13px;color:var(--ink-2);margin-bottom:20px;">
-                ${esc(a.flowNote)}${a.guilt ? ' · ⚠ Linguagem culposa detectada no copy.' : ''}${a.imageMeta ? ` · ${esc(a.imageMeta)}` : ''}
-              </div>
-
+              <div style="padding:12px 14px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--line);font-size:13px;color:var(--ink-2);margin-bottom:20px;">${esc(a.flowNote)}${a.guilt ? ' · ⚠ Linguagem culposa detectada no copy.' : ''}${a.imageMeta ? ` · ${esc(a.imageMeta)}` : ''}</div>
               <div style="display:flex;flex-direction:column;gap:10px;">
                 ${a.gaps.length === 0 ? `<div style="color:var(--ok);font-size:14px;">Excelente — todos os critérios da rubrica foram atendidos sem dark patterns.</div>` : a.gaps.map((g) => `
                   <div style="padding:14px 16px;border-radius:var(--radius-sm);border:1px solid var(--line);border-left:3px solid ${g.isDark || g.prio === 'P0' ? 'var(--err)' : 'var(--ink)'};">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-                      <div style="display:flex;align-items:center;gap:8px;">
-                        <span class="mono" style="font-size:11px;font-weight:600;color:${g.prio === 'P0' ? 'var(--err)' : 'var(--ink-2)'}">${g.prio}</span>
-                        <strong style="font-size:13.5px;">${esc(g.label)}</strong>
-                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;"><span class="mono" style="font-size:11px;font-weight:600;color:${g.prio === 'P0' ? 'var(--err)' : 'var(--ink-2)'}">${g.prio}</span><strong style="font-size:13.5px;">${esc(g.label)}</strong></div>
                       <span class="mono" style="font-size:11.5px;color:var(--ink-3);">Peso ${g.weight.toFixed(1)}x</span>
                     </div>
                     <div style="font-size:13px;color:var(--ink-2);margin-bottom:6px;">${esc(g.rec)}</div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;">
-                      ${g.refs?.length ? `<span class="chip" style="height:24px;cursor:default;">Como faz: <strong>${esc(g.refs.join(', '))}</strong></span>` : ''}
+                      ${g.refs?.length ? `<span class="chip" style="height:24px;cursor:default;">Como faz o líder: <strong>${esc(g.refs.join(', '))}</strong></span>` : ''}
                       ${g.bench ? `<span class="chip mono" style="height:24px;color:var(--ok);cursor:default;">${g.bench.value}${g.bench.unit.startsWith('%') ? g.bench.unit : ' ' + g.bench.unit}</span>` : ''}
                       ${g.ab ? `<button type="button" data-ab="${esc(g.key)}" style="background:none;border:0;text-decoration:underline;cursor:pointer;font-size:12px;color:var(--ink);">${state.openAbKey === g.key ? 'Ocultar Teste A/B' : 'Ver Teste A/B →'}</button>` : ''}
                     </div>
-                    ${state.openAbKey === g.key && g.ab ? `
-                      <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--bg-subtle);font-size:12.5px;display:flex;flex-direction:column;gap:4px;">
-                        <div><strong>Hipótese:</strong> ${esc(g.ab.h)}</div>
-                        <div><strong>Variante B:</strong> ${esc(g.ab.v)}</div>
-                        <div class="mono" style="font-size:11.5px;color:var(--ink-3);">Métrica: ${esc(g.ab.m)} · Guardrail: ${esc(g.ab.g)}</div>
-                      </div>
-                    ` : ''}
+                    ${state.openAbKey === g.key && g.ab ? `<div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--bg-subtle);font-size:12.5px;display:flex;flex-direction:column;gap:4px;"><div><strong>Hipótese:</strong> ${esc(g.ab.h)}</div><div><strong>Variante B:</strong> ${esc(g.ab.v)}</div><div class="mono" style="font-size:11.5px;color:var(--ink-3);">Métrica: ${esc(g.ab.m)} · Guardrail: ${esc(g.ab.g)}</div></div>` : ''}
                   </div>
                 `).join('')}
               </div>
-            </div>
-          ` : ''}
-
-          ${state.auditHistory.length ? `
-            <div style="border-top:1px solid var(--line);padding-top:20px;">
-              <h2 style="margin:0 0 12px;font-size:14px;font-weight:600;">Histórico de Evolução (${state.auditHistory.length})</h2>
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                ${state.auditHistory.map((h, idx) => {
-                  const prev = state.auditHistory.slice(idx + 1).find((x) => x.product === h.product && x.journey === h.journey);
-                  const evo = prev ? Number((h.score - prev.score).toFixed(1)) : null;
-                  return `
-                    <div data-reopen="${esc(h.id)}" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font-size:13px;">
-                      <div><strong>${esc(h.product)}</strong> <span style="color:var(--ink-3);">· ${esc(h.journey)} (${h.stepsCount} tela(s))</span></div>
-                      <div class="mono" style="display:flex;gap:10px;">
-                        ${evo !== null ? `<span style="color:${evo >= 0 ? 'var(--ok)' : 'var(--err)'}">${evo >= 0 ? `+${evo}` : evo} pt</span>` : ''}
-                        <strong>${h.score}/10</strong>
-                      </div>
-                    </div>`;
-                }).join('')}
-              </div>
-            </div>
-          ` : ''}
-        </div>
-      `;
+            </div>` : ''}
+        </div>`;
     }
 
     function renderFooter() {
@@ -2235,32 +1484,32 @@
             <div class="footer-grid">
               <div>
                 <div style="font-weight:600;font-size:15px;letter-spacing:-0.02em;margin-bottom:6px;">sinal.ux</div>
-                <div style="font-size:13px;color:var(--ink-3);">Dê ao seu agente o repertório de UX que realmente converte.</div>
+                <div style="font-size:13px;color:var(--ink-3);">Insights de UX ancorados nas experiências reais do mercado.</div>
               </div>
               <div>
-                <h4>Produto</h4>
+                <h4>Plataforma</h4>
                 <ul>
-                  <li><button data-page="explore">Explorar</button></li>
-                  <li><button data-page="collections">Coleções</button></li>
-                  <li><button data-page="mcp">MCP</button></li>
+                  <li><button data-page="explore">Insights</button></li>
                   <li><button data-page="radar">Radar</button></li>
+                  <li><button data-page="compare">Comparar</button></li>
+                  <li><button data-page="audit">Auditar produto</button></li>
                 </ul>
               </div>
               <div>
-                <h4>Agentes</h4>
+                <h4>Jornadas</h4>
                 <ul>
-                  <li><button data-page="mcp">Claude Code</button></li>
-                  <li><button data-page="mcp">Cursor</button></li>
-                  <li><button data-page="mcp">Codex</button></li>
-                  <li><button data-page="audit">Auditar tela</button></li>
+                  <li><button data-jump-j="Cancel Flow">Cancel Flow</button></li>
+                  <li><button data-jump-j="Paywall">Paywall</button></li>
+                  <li><button data-jump-j="Transferência / Pix">Transferência / Pix</button></li>
+                  <li><button data-jump-j="Checkout">Checkout</button></li>
                 </ul>
               </div>
               <div>
-                <h4>Metodologia</h4>
+                <h4>Integração</h4>
                 <ul>
+                  <li><button data-page="mcp">Servidor MCP</button></li>
                   <li><button data-page="radar">IC 95% Wilson</button></li>
-                  <li><button data-page="radar">Combos Vencedores</button></li>
-                  <li><button data-page="radar">Golden Evals (100%)</button></li>
+                  <li><button data-page="radar">Fontes Citadas</button></li>
                 </ul>
               </div>
             </div>
@@ -2270,13 +1519,13 @@
 
     function renderModal() {
       const root = document.getElementById('modal-root');
-      if (!state.modalRefId) { root.innerHTML = ''; return; }
-      const r = REFS.find((x) => x.id === state.modalRefId);
+      if (!state.modalId) { root.innerHTML = ''; return; }
+      const r = MARKET_CASES.find((x) => x.id === state.modalId);
       if (!r) { root.innerHTML = ''; return; }
-      const sc = scoreRef(r);
-      const saved = state.savedIds.includes(r.id);
+      const sc = scoreCase(r);
       const activePin = r.pins.find((p) => p.id === state.modalPinId) || r.pins[0];
       const rubric = (RUBRICS[r.journey] || []).filter((x) => x.type === 'boolean');
+      const exts = EXTERNAL_BENCHMARKS.filter((e) => e.journey === r.journey).slice(0, 2);
 
       root.innerHTML = `
         <div class="modal-backdrop" id="modal-backdrop">
@@ -2286,280 +1535,106 @@
                 ${renderShot(r.shotType)}
                 ${r.pins.map((p) => `<button class="pin-marker ${p.cat === 'DARK_PATTERN' ? 'dark' : ''} ${activePin?.id === p.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%;" data-mpin="${esc(p.id)}">${p.n}</button>`).join('')}
               </div>
-              ${activePin ? `
-                <div style="width:100%;max-width:320px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;">
-                  <strong>#${activePin.n} · ${esc(activePin.label)}</strong>
-                  <div style="color:var(--ink-2);margin-top:2px;">${esc(activePin.detail)}</div>
-                </div>
-              ` : ''}
+              ${activePin ? `<div style="width:100%;max-width:320px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;"><strong>#${activePin.n} · ${esc(activePin.label)}</strong><div style="color:var(--ink-2);margin-top:2px;">${esc(activePin.detail)}</div></div>` : ''}
             </div>
             <div class="modal-body">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
                 <div>
-                  <div class="mono" style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px;">${esc(r.journey.toUpperCase())} · ${esc(r.platform)} · ${r.steps} PASSOS</div>
-                  <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-0.02em;">${esc(r.player)} <span class="mono" style="font-size:14px;color:var(--ok);font-weight:500;">${sc}/10</span></h2>
+                  <div class="mono" style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px;">${esc(r.journey.toUpperCase())} · ${esc(r.sample.toUpperCase())} · ${r.steps} PASSOS</div>
+                  <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-0.02em;">${esc(r.player)} <span class="mono" style="font-size:14px;color:${r.darkPatterns.length ? 'var(--err)' : 'var(--ok)'};font-weight:500;">${sc}/10</span></h2>
                 </div>
                 <button id="close-modal" class="icon-btn" title="Fechar (Esc)">×</button>
               </div>
-              <p style="margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55;">${esc(r.caption)}</p>
-              <div style="font-size:13px;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--line);">
-                <div><strong>Força:</strong> ${esc(r.strength)}</div>
-                <div style="color:var(--ink-2);"><strong>Atenção:</strong> ${esc(r.watchout)}</div>
+              <p style="margin:0;font-size:13.5px;color:var(--ink);line-height:1.55;">${esc(r.insight)}</p>
+              <div style="font-size:12.5px;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--line);">
+                <div><strong>O que vence:</strong> ${esc(r.strength)}</div>
+                <div style="color:var(--ink-2);"><strong>Ponto de atenção:</strong> ${esc(r.watchout)}</div>
+                <div style="color:var(--ok);"><strong>Experimento A/B:</strong> ${esc(r.abTakeaway)}</div>
               </div>
+              ${exts.length ? `<div style="font-size:12px;color:var(--ink-2);"><strong>Benchmark citado:</strong> ${exts.map((e) => `${e.value}${e.unit.startsWith('%') ? e.unit : ' ' + e.unit} — ${e.metricLabel} (${e.source}, ${e.year})`).join(' · ')}</div>` : ''}
               <div>
-                <div style="font-size:12px;font-weight:600;margin-bottom:8px;">Revisão Humana da Rubrica (clique para recalcular)</div>
+                <div style="font-size:12px;font-weight:600;margin-bottom:8px;">Critérios verificados na rubrica</div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                   ${rubric.map((spec) => {
-                    const checked = r.attributes[spec.key] === true;
-                    return `
-                      <label style="display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;border:1px solid ${spec.isDarkPattern && checked ? 'var(--err)' : 'var(--line)'};font-size:12px;cursor:pointer;">
-                        <input type="checkbox" data-mrubric="${esc(spec.key)}" ${checked ? 'checked' : ''} />
-                        <span style="color:${spec.isDarkPattern && checked ? 'var(--err)' : 'var(--ink)'}">${esc(spec.label)}</span>
-                      </label>`;
+                    const val = r.attributes[spec.key] === true;
+                    const bad = spec.isDarkPattern && val;
+                    return `<div style="padding:6px 9px;border-radius:8px;border:1px solid ${bad ? 'var(--err)' : 'var(--line)'};font-size:12px;color:${bad ? 'var(--err)' : val ? 'var(--ink)' : 'var(--ink-3)'};">${bad ? '⚠ ' : val ? '✓ ' : '— '}${esc(spec.label)}</div>`;
                   }).join('')}
                 </div>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;">
-                <button class="pill-primary" data-save-ref="${esc(r.id)}">${saved ? '✓ Salvo na coleção' : 'Salvar na coleção'}</button>
-                <button class="pill-secondary" id="modal-promote-eval">+ Promover p/ Golden Eval</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px;">
+                <button class="pill-primary" id="copy-insight-md">Copiar Insight + A/B (.md)</button>
+                <button class="pill-secondary" id="modal-go-compare">Comparar players →</button>
               </div>
             </div>
           </div>
         </div>`;
 
-      document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') { state.modalRefId = null; renderModal(); } });
-      document.getElementById('close-modal').addEventListener('click', () => { state.modalRefId = null; renderModal(); });
+      document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') { state.modalId = null; renderModal(); } });
+      document.getElementById('close-modal').addEventListener('click', () => { state.modalId = null; renderModal(); });
       document.querySelectorAll('[data-mpin]').forEach((b) => b.addEventListener('click', () => { state.modalPinId = b.dataset.mpin; renderModal(); }));
-      document.querySelectorAll('[data-mrubric]').forEach((cb) => cb.addEventListener('change', () => {
-        r.attributes[cb.dataset.mrubric] = cb.checked;
-        r.darkPatterns = Object.entries(r.attributes).filter(([k, v]) => k.startsWith('dark_pattern_') && v === true).map(([k]) => k.replace('dark_pattern_', ''));
-        toast('Rubrica & score recalculados!');
+      document.getElementById('copy-insight-md').addEventListener('click', () => {
+        const md = `# Insight de UX — ${r.player} (${r.journey} · ${sc}/10)\n\n${r.insight}\n\n- **Força:** ${r.strength}\n- **Atenção:** ${r.watchout}\n- **Experimento A/B:** ${r.abTakeaway}`;
+        navigator.clipboard?.writeText(md);
+        toast('Insight + Experimento A/B copiados!');
+      });
+      document.getElementById('modal-go-compare').addEventListener('click', () => {
+        state.compareJourney = r.journey;
+        state.modalId = null;
+        state.page = 'compare';
+        renderModal();
         render();
-        renderModal();
-      }));
-      document.getElementById('modal-promote-eval').addEventListener('click', () => {
-        state.promotedEvals.unshift({ id: 'ev-' + Date.now(), player: r.player, journey: r.journey });
-        persist();
-        toast(`Promovido ao Golden Eval (${7 + state.promotedEvals.length} casos · 100%)`);
       });
-      root.querySelectorAll('[data-save-ref]').forEach((b) => b.addEventListener('click', () => {
-        toggleSave(b.dataset.saveRef);
-        renderModal();
-      }));
     }
 
-    function toggleSave(id) {
-      state.savedIds = state.savedIds.includes(id) ? state.savedIds.filter((x) => x !== id) : [...state.savedIds, id];
-      persist();
-      toast(state.savedIds.includes(id) ? 'Salvo na coleção' : 'Removido da coleção');
-      render();
+    function bindHoverPlay() {
+      document.querySelectorAll('[data-hover-case]').forEach((card) => {
+        let timer = null, step = 0;
+        const item = MARKET_CASES.find((r) => r.id === card.dataset.hoverCase);
+        if (!item) return;
+        const slot = card.querySelector('.shot-slot');
+        const segs = card.querySelectorAll('.flow-seg');
+        const setStep = (idx) => {
+          step = idx;
+          if (slot) slot.innerHTML = renderShotStep(item, idx);
+          segs.forEach((sg, i) => { sg.classList.toggle('done', i < idx); sg.classList.toggle('active', i === idx); });
+        };
+        card.addEventListener('mouseenter', () => { card.classList.add('playing'); timer = setInterval(() => setStep((step + 1) % 3), 1250); });
+        card.addEventListener('mouseleave', () => { card.classList.remove('playing'); clearInterval(timer); setStep(0); });
+      });
     }
 
-    // =========================================================================
-    // 8. RENDER & EVENTS
-    // =========================================================================
     function render() {
-      document.querySelectorAll('.nav-link').forEach((el) => {
-        el.classList.toggle('active', el.dataset.page === state.page);
-      });
-
+      document.querySelectorAll('.nav-link').forEach((el) => el.classList.toggle('active', el.dataset.page === state.page));
       const root = document.getElementById('root');
       if (state.page === 'home') root.innerHTML = renderHome();
       else if (state.page === 'explore') root.innerHTML = renderExplore();
-      else if (state.page === 'collections') root.innerHTML = renderCollections();
-      else if (state.page === 'mcp') root.innerHTML = renderMcp();
       else if (state.page === 'radar') root.innerHTML = renderRadar();
+      else if (state.page === 'compare') root.innerHTML = renderCompare();
+      else if (state.page === 'mcp') root.innerHTML = renderMcp();
       else if (state.page === 'audit') root.innerHTML = renderAudit();
-
-      bindPageEvents();
+      bindEvents();
     }
 
-    
-    function renderSaveRefModal() {
-      const root = document.getElementById("modal-root");
-      if (!state.saveRefModalOpen) return;
-      root.innerHTML = `
-        <div class="modal-backdrop" id="save-ref-backdrop">
-          <form class="save-modal-card" id="save-ref-form">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div>
-                <h2 style="margin:0;font-size:18px;font-weight:600;letter-spacing:-0.02em;">Salvar referência de qualquer lugar</h2>
-                <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px;">Cole um link ou suba um print/vídeo curto (.mp4/.webm) com crédito ao autor.</div>
-              </div>
-              <button type="button" id="close-save-ref" class="icon-btn">×</button>
-            </div>
-            <div>
-              <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">URL de origem (X, Mobbin, Dribbble, site — opcional)</label>
-              <input id="sr-url" type="url" placeholder="https://x.com/maker/status/... ou https://mobbin.com/..." style="width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;" />
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div>
-                <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">App / Player / Maker *</label>
-                <input id="sr-player" required placeholder="Ex: Nubank, Stripe, @maker" style="width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;" />
-              </div>
-              <div>
-                <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">Jornada *</label>
-                <select id="sr-journey" style="width:100%;height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;">
-                  ${JOURNEYS.map((j) => `<option value="${esc(j)}">${esc(j)}</option>`).join("")}
-                </select>
-              </div>
-            </div>
-            <div>
-              <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">O que essa interface faz bem (ou dark pattern observado) *</label>
-              <textarea id="sr-caption" required rows="2" placeholder="Ex: Timeline transparente do trial com lembrete no Dia 5 e botão X visível..." style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;"></textarea>
-            </div>
-            <div>
-              <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">Print ou vídeo curto (PNG/JPG/WebP/MP4/WebM — opcional)</label>
-              <input id="sr-file" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" style="width:100%;font-size:12px;" />
-            </div>
-            <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
-              <button type="button" id="cancel-save-ref" class="pill-secondary">Cancelar</button>
-              <button type="submit" class="pill-primary">Salvar na coleção</button>
-            </div>
-          </form>
-        </div>`;
+    function bindEvents() {
+      bindHoverPlay();
+      document.querySelectorAll('[data-page]').forEach((b) => b.addEventListener('click', () => { state.page = b.dataset.page; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+      document.querySelectorAll('[data-jump-j]').forEach((b) => b.addEventListener('click', () => { state.filterJourney = b.dataset.jumpJ; state.page = 'explore'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+      document.querySelectorAll('[data-open-case]').forEach((c) => c.addEventListener('click', () => { state.modalId = c.dataset.openCase; state.modalPinId = null; renderModal(); }));
 
-      const close = () => { state.saveRefModalOpen = false; document.getElementById("modal-root").innerHTML = ""; };
-      document.getElementById("save-ref-backdrop").addEventListener("click", (e) => { if (e.target.id === "save-ref-backdrop") close(); });
-      document.getElementById("close-save-ref").addEventListener("click", close);
-      document.getElementById("cancel-save-ref").addEventListener("click", close);
-
-      let uploadedDataUrl = null, uploadedKind = null;
-      document.getElementById("sr-file").addEventListener("change", (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        uploadedKind = f.type.startsWith("video/") ? "video" : "image";
-        if (uploadedKind === "video") {
-          uploadedDataUrl = URL.createObjectURL(f);
-        } else {
-          const rd = new FileReader();
-          rd.onload = () => { uploadedDataUrl = rd.result; };
-          rd.readAsDataURL(f);
-        }
-      });
-
-      document.getElementById("save-ref-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const url = document.getElementById("sr-url").value.trim();
-        const player = document.getElementById("sr-player").value.trim();
-        const journey = document.getElementById("sr-journey").value;
-        const caption = document.getElementById("sr-caption").value.trim();
-        let credit = "";
-        try { if (url) credit = new URL(url).hostname.replace(/^www./, ""); } catch {}
-        const extracted = extractAtomic(player, journey, caption);
-        const newRef = {
-          id: "ref-" + Date.now(),
-          player,
-          region: "Custom",
-          platform: "iOS",
-          journey,
-          market: "Apps de Assinatura",
-          steps: Number(Object.values(extracted.attributes).find((v) => typeof v === "number") || 3),
-          avgTime: "15s",
-          stage: "stage-light",
-          shotType: journey === "Cancel Flow" ? "spotify_cancel" : journey === "Paywall" ? "blinkist_paywall" : "nubank_pix",
-          customMediaUrl: uploadedDataUrl,
-          customMediaKind: uploadedKind,
-          sourceUrl: url || null,
-          sourceCredit: credit || "Salvo por você",
-          caption,
-          strength: caption,
-          watchout: "Revise os atributos da rubrica no lightbox para validar.",
-          ocrText: caption,
-          attributes: extracted.attributes,
-          darkPatterns: extracted.darkPatterns,
-          pins: [{ id: "cp-1", n: 1, label: "Evidência salva", detail: caption, cat: extracted.darkPatterns.length ? "DARK_PATTERN" : "WINNING", x: 50, y: 50 }]
-        };
-        REFS.unshift(newRef);
-        state.savedIds = [newRef.id, ...state.savedIds];
-        if (uploadedKind !== "video") {
-          const prev = JSON.parse(localStorage.getItem("sinal_custom_refs_v3") || "[]");
-          localStorage.setItem("sinal_custom_refs_v3", JSON.stringify([newRef, ...prev].slice(0, 12)));
-        }
-        persist();
-        close();
-        state.page = "explore";
-        render();
-        toast(`Referência "${player}" salva na galeria e na coleção!`);
-      });
-    }
-
-    function bindHoverPlayCards() {
-      document.querySelectorAll("[data-hover-ref]").forEach((card) => {
-        let timer = null, step = 0;
-        const ref = REFS.find((r) => r.id === card.dataset.hoverRef);
-        if (!ref || ref.customMediaKind === "video") return;
-        const slot = card.querySelector(".shot-slot");
-        const segs = card.querySelectorAll(".flow-seg");
-        const setStep = (idx) => {
-          step = idx;
-          if (slot) slot.innerHTML = renderShotStep(ref, idx);
-          segs.forEach((sg, i) => {
-            sg.classList.toggle("done", i < idx);
-            sg.classList.toggle("active", i === idx);
-          });
-        };
-        card.addEventListener("mouseenter", () => {
-          card.classList.add("playing");
-          timer = setInterval(() => setStep((step + 1) % 3), 1250);
-        });
-        card.addEventListener("mouseleave", () => {
-          card.classList.remove("playing");
-          clearInterval(timer);
-          setStep(0);
-        });
-      });
-    }
-
-    function bindPageEvents() {
-      bindHoverPlayCards();
-      document.querySelectorAll('[data-page]').forEach((b) => b.addEventListener('click', () => {
-        state.page = b.dataset.page;
-        render();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }));
-      document.querySelectorAll('[data-open-ref]').forEach((c) => c.addEventListener('click', () => {
-        state.modalRefId = c.dataset.openRef;
-        state.modalPinId = null;
-        renderModal();
-      }));
-      document.querySelectorAll('[data-save-ref]').forEach((b) => b.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleSave(b.dataset.saveRef);
-      }));
-
-      // Home
-      document.getElementById('hero-search')?.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { state.search = e.target.value; state.page = 'explore'; render(); }
-      });
+      document.getElementById('hero-search')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { state.search = e.target.value; state.page = 'explore'; render(); } });
       document.querySelectorAll('[data-home-cat]').forEach((b) => b.addEventListener('click', () => { state.homeCat = b.dataset.homeCat; render(); }));
-      document.querySelectorAll('[data-agent]').forEach((b) => b.addEventListener('click', () => { state.agent = b.dataset.agent; render(); }));
-      document.querySelectorAll('[data-agent-ex]').forEach((b) => b.addEventListener('click', () => {
-        state.agentPrompt = b.dataset.agentEx;
-        triggerAgentDemo();
-      }));
-      document.getElementById('run-agent-btn')?.addEventListener('click', () => {
-        state.agentPrompt = document.getElementById('agent-prompt').value || state.agentPrompt;
-        triggerAgentDemo();
-      });
-      document.getElementById('agent-prompt')?.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { state.agentPrompt = e.target.value; triggerAgentDemo(); }
-      });
-      document.querySelectorAll('[data-faq]').forEach((b) => b.addEventListener('click', () => {
-        const idx = Number(b.dataset.faq);
-        state.openFaq = state.openFaq === idx ? -1 : idx;
-        render();
-      }));
+      document.querySelectorAll('[data-lens]').forEach((b) => b.addEventListener('click', () => { state.lens = b.dataset.lens; triggerComposer(); }));
+      document.querySelectorAll('[data-comp-ex]').forEach((b) => b.addEventListener('click', () => { state.composerQuery = b.dataset.compEx; triggerComposer(); }));
+      document.getElementById('run-composer')?.addEventListener('click', () => { state.composerQuery = document.getElementById('composer-input').value || state.composerQuery; triggerComposer(); });
+      document.getElementById('composer-input')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { state.composerQuery = e.target.value; triggerComposer(); } });
+      document.querySelectorAll('[data-faq]').forEach((b) => b.addEventListener('click', () => { const idx = Number(b.dataset.faq); state.openFaq = state.openFaq === idx ? -1 : idx; render(); }));
 
-      // Explore
       const expInput = document.getElementById('explore-search');
       if (expInput) {
         expInput.addEventListener('input', (e) => {
-          const pos = e.target.selectionStart;
-          state.search = e.target.value;
-          render();
-          const n = document.getElementById('explore-search');
-          if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+          const pos = e.target.selectionStart; state.search = e.target.value; render();
+          const n = document.getElementById('explore-search'); if (n) { n.focus(); n.setSelectionRange(pos, pos); }
         });
       }
       document.getElementById('toggle-filter')?.addEventListener('click', () => { state.filterOpen = !state.filterOpen; render(); });
@@ -2568,23 +1643,13 @@
       document.querySelectorAll('[data-fj]').forEach((b) => b.addEventListener('click', () => { state.filterJourney = b.dataset.fj; render(); }));
       document.querySelectorAll('[data-fdark]').forEach((b) => b.addEventListener('click', () => { state.filterDarkOnly = b.dataset.fdark === '1'; render(); }));
 
-      // MCP
-      document.querySelectorAll('[data-mcp-tab]').forEach((b) => b.addEventListener('click', () => { state.mcpTab = b.dataset.mcpTab; render(); }));
-      document.getElementById('copy-mcp-prompt')?.addEventListener('click', () => {
-        const txt = document.querySelectorAll('.code-pre')[0]?.textContent || '';
-        navigator.clipboard?.writeText(txt);
-        toast('Prompt copiado!');
-      });
-      document.getElementById('copy-mcp-json')?.addEventListener('click', () => {
-        const txt = document.querySelectorAll('.code-pre')[1]?.textContent || '';
-        navigator.clipboard?.writeText(txt);
-        toast('mcp.json copiado!');
-      });
-
-      // Radar
       document.querySelectorAll('[data-rj]').forEach((b) => b.addEventListener('click', () => { state.radarJourney = b.dataset.rj; render(); }));
+      document.querySelectorAll('[data-cj]').forEach((b) => b.addEventListener('click', () => { state.compareJourney = b.dataset.cj; render(); }));
 
-      // Audit
+      document.querySelectorAll('[data-mcp-tab]').forEach((b) => b.addEventListener('click', () => { state.mcpTab = b.dataset.mcpTab; render(); }));
+      document.getElementById('copy-mcp-prompt')?.addEventListener('click', () => { navigator.clipboard?.writeText(document.querySelectorAll('.code-pre')[0]?.textContent || ''); toast('Prompt copiado!'); });
+      document.getElementById('copy-mcp-json')?.addEventListener('click', () => { navigator.clipboard?.writeText(document.querySelectorAll('.code-pre')[1]?.textContent || ''); toast('mcp.json copiado!'); });
+
       const presets = [
         { p: 'MeuApp Fitness', j: 'Paywall', n: 'Assine agora! Sem botao X fechar oculto atraso 10s. 4 planos sem timeline.', steps: [] },
         { p: 'MeuApp Fitness', j: 'Paywall', n: 'Como funciona seu trial: Hoje R$ 0, Dia 5 lembrete, Dia 7 anual por mes 2 planos personalizados.', steps: [] },
@@ -2596,8 +1661,7 @@
         state.auditMulti = pr.steps.length > 0; state.auditSteps = pr.steps.length ? [...pr.steps] : ['', ''];
         const res = runAudit(pr.p, pr.j, pr.n, pr.steps, state.auditImg);
         state.lastAudit = res; state.openAbKey = res.gaps[0]?.key || null;
-        state.auditHistory = [res, ...state.auditHistory].slice(0, 12);
-        persist(); toast(`Score ${res.score}/10 (${res.stepsCount} tela(s))`); render();
+        toast(`Diagnóstico pronto: ${res.score}/10 vs líderes (${res.marketAvg})`); render();
       }));
       document.getElementById('au-toggle-multi')?.addEventListener('click', () => { state.auditMulti = !state.auditMulti; render(); });
       document.getElementById('au-add-step')?.addEventListener('click', () => { state.auditSteps.push(''); render(); });
@@ -2607,8 +1671,8 @@
       document.querySelectorAll('[data-au-step]').forEach((inp) => inp.addEventListener('input', (e) => { state.auditSteps[Number(inp.dataset.auStep)] = e.target.value; }));
       document.getElementById('au-file')?.addEventListener('change', (e) => {
         const f = e.target.files?.[0]; if (!f) return;
-        const reader = new FileReader();
-        reader.onload = () => {
+        const rd = new FileReader();
+        rd.onload = () => {
           const img = new Image();
           img.onload = () => {
             const c = document.createElement('canvas'); c.width = 80; c.height = 80;
@@ -2620,89 +1684,59 @@
             state.auditImg = `${img.width}×${img.height}px · Contraste ${ratio}:1 (${ratio >= 4.5 ? 'WCAG AA+' : 'Atenção <4.5:1'})`;
             render();
           };
-          img.src = reader.result;
+          img.src = rd.result;
         };
-        reader.readAsDataURL(f);
+        rd.readAsDataURL(f);
       });
       document.getElementById('audit-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const res = runAudit(state.auditProduct, state.auditJourney, state.auditNotes, state.auditMulti ? state.auditSteps.filter((s) => s.trim()) : [], state.auditImg);
         state.lastAudit = res; state.openAbKey = res.gaps[0]?.key || null;
-        state.auditHistory = [res, ...state.auditHistory].slice(0, 12);
-        persist(); toast(`Auditoria concluída: ${res.score}/10`); render();
+        toast(`Diagnóstico pronto: ${res.score}/10`); render();
       });
       document.querySelectorAll('[data-ab]').forEach((b) => b.addEventListener('click', () => { state.openAbKey = state.openAbKey === b.dataset.ab ? null : b.dataset.ab; render(); }));
       document.getElementById('copy-spec-md')?.addEventListener('click', () => { navigator.clipboard?.writeText(state.lastAudit?.specMd || ''); toast('Spec + Testes A/B copiados!'); });
-      document.getElementById('promote-aud')?.addEventListener('click', () => {
-        if (!state.lastAudit) return;
-        state.promotedEvals.unshift({ id: 'ev-' + Date.now(), player: state.lastAudit.product, journey: state.lastAudit.journey });
-        persist(); toast(`Promovido ao Golden Eval (${7 + state.promotedEvals.length} casos)`);
-      });
-      document.querySelectorAll('[data-reopen]').forEach((el) => el.addEventListener('click', () => {
-        const f = state.auditHistory.find((x) => x.id === el.dataset.reopen);
-        if (f) { state.lastAudit = f; render(); }
-      }));
     }
 
-    function triggerAgentDemo() {
-      state.agentLoading = true;
-      render();
-      setTimeout(() => {
-        state.agentLoading = false;
-        state.agentResult = runRagQuery(state.agentPrompt);
-        render();
-      }, 260);
+    function triggerComposer() {
+      state.composerLoading = true; render();
+      setTimeout(() => { state.composerLoading = false; state.composerResult = generateMarketInsight(state.composerQuery, state.lens); render(); }, 220);
     }
 
-    // Global navigation, theme & keyboard shortcuts (Exact marked.dev `/` and `F` and `Esc`)
     document.getElementById('nav-home').addEventListener('click', () => { state.page = 'home'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-    const initTheme = localStorage.getItem('sinal_theme_v3') || 'light';
+    const initTheme = localStorage.getItem('sinal_theme_v4') || 'light';
     document.documentElement.setAttribute('data-theme', initTheme);
     document.getElementById('theme-btn').addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('sinal_theme_v3', next);
+      localStorage.setItem('sinal_theme_v4', next);
     });
 
+    const HERO_HINTS = [
+      'Como reduzir churn no cancel flow sem dark patterns?',
+      'Quais padrões de paywall elevam conversão anual?',
+      'Comparar Spotify vs Duolingo em Cancel Flow',
+      'Como bancos brasileiros evitam golpe no Pix?',
+      'Quais filtros mobile evitam zero resultados?'
+    ];
+    let hi = 0;
+    setInterval(() => {
+      const el = document.getElementById('hero-search');
+      if (el && document.activeElement !== el && !el.value) { hi = (hi + 1) % HERO_HINTS.length; el.setAttribute('placeholder', HERO_HINTS[hi]); }
+    }, 3200);
+
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { if (state.saveRefModalOpen) { state.saveRefModalOpen = false; document.getElementById('modal-root').innerHTML = ''; return; } if (state.modalRefId) { state.modalRefId = null; renderModal(); return; } }
-      if ((e.key === 'n' || e.key === 'N') && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) { e.preventDefault(); state.saveRefModalOpen = true; renderSaveRefModal(); return; }
-      const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'Escape' && state.modalId) { state.modalId = null; renderModal(); return; }
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
       if (e.key === '/') {
         e.preventDefault();
         if (state.page !== 'explore' && state.page !== 'home') { state.page = 'explore'; render(); }
         (document.getElementById('explore-search') || document.getElementById('hero-search'))?.focus();
       } else if ((e.key === 'f' || e.key === 'F') && state.page === 'explore') {
-        e.preventDefault();
-        state.filterOpen = !state.filterOpen;
-        render();
+        e.preventDefault(); state.filterOpen = !state.filterOpen; render();
       }
     });
-
-    
-    document.getElementById("open-save-ref")?.addEventListener("click", () => {
-      state.saveRefModalOpen = true;
-      renderSaveRefModal();
-    });
-
-    // Animated hero search placeholder (just like marked.dev)
-    const HERO_HINTS = [
-      "Buscar por cancel flow com pausa...",
-      "Buscar por timeline de trial no paywall...",
-      "Comparar Spotify vs Duolingo em Cancel Flow",
-      "Buscar por pix com alerta anti-golpe...",
-      "Buscar por histograma de preço no filtro..."
-    ];
-    let hintIdx = 0;
-    setInterval(() => {
-      const el = document.getElementById("hero-search");
-      if (el && document.activeElement !== el && !el.value) {
-        hintIdx = (hintIdx + 1) % HERO_HINTS.length;
-        el.setAttribute("placeholder", HERO_HINTS[hintIdx]);
-      }
-    }, 3200);
 
     render();
   </script>
