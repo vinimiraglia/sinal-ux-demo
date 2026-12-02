@@ -829,6 +829,57 @@
     @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
     .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     @media (max-width: 720px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  
+    .flow-scrubber {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .ref-card:hover .flow-scrubber, .ref-card.playing .flow-scrubber { opacity: 1; }
+    .flow-seg {
+      height: 2.5px;
+      border-radius: 99px;
+      background: rgba(128, 128, 128, 0.28);
+      overflow: hidden;
+    }
+    .flow-seg-fill {
+      height: 100%;
+      width: 0%;
+      background: currentColor;
+      transition: width 0.22s ease;
+    }
+    .flow-seg.done .flow-seg-fill, .flow-seg.active .flow-seg-fill { width: 100%; }
+    .stage-light .flow-scrubber, .stage-warm .flow-scrubber { color: #0a0a0a; }
+    .stage-dark .flow-scrubber, .stage-ink .flow-scrubber { color: #ffffff; }
+    .shot-step-fade { animation: shotFade 0.22s ease; }
+    @keyframes shotFade { from { opacity: 0.45; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    .save-modal-card {
+      width: 100%;
+      max-width: 520px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      box-shadow: var(--shadow-modal);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .media-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
   </style>
 </head>
 <body>
@@ -849,6 +900,7 @@
       </div>
       <div class="header-right">
         <button class="icon-btn" id="theme-btn" title="Alternar tema claro/escuro">◐</button>
+        <button class="pill-secondary" id="open-save-ref" title="Salvar referência (atalho N)">+ Salvar ref</button>
         <button class="pill-primary" data-page="audit">Auditar tela</button>
       </div>
     </div>
@@ -1092,6 +1144,47 @@
     // =========================================================================
     // 3. HAND-CRAFTED VISUAL UI COMPOSITIONS (MAKES THE GALLERY LOOK ALIVE!)
     // =========================================================================
+    
+    function renderShotStep(ref, stepIdx = 0) {
+      if (ref && typeof ref === "object" && ref.customMediaUrl) {
+        if (ref.customMediaKind === "video") {
+          return `<video src="${ref.customMediaUrl}" class="media-preview" autoplay loop muted playsinline></video>`;
+        }
+        return `<img src="${ref.customMediaUrl}" alt="${esc(ref.player)}" class="media-preview" />`;
+      }
+      const shotType = typeof ref === "string" ? ref : ref.shotType;
+      if (stepIdx === 0) return renderShot(shotType);
+      const isDark = typeof ref === "object" ? (ref.stage === "stage-dark" || ref.stage === "stage-ink") : false;
+      const cls = isDark ? "ui-shot ui-dark shot-step-fade" : "ui-shot ui-white shot-step-fade";
+      const muted = isDark ? "#a1a1aa" : "#71717a";
+      const pillBg = isDark ? "rgba(255,255,255,0.08)" : "#f4f4f5";
+      const accent = ref && ref.darkPatterns && ref.darkPatterns.length ? "#dc2626" : "#059669";
+      if (stepIdx === 1) {
+        return `
+          <div class="${cls}">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:10px;color:${muted};font-family:var(--font-mono)">PASSO 2 · INTERAÇÃO</span>
+              <span style="width:7px;height:7px;border-radius:99px;background:${accent};"></span>
+            </div>
+            <div style="font-size:12.5px;font-weight:600;margin-bottom:5px;">${esc(ref.pins?.[0]?.label || ref.player)}</div>
+            <div style="font-size:10.5px;color:${muted};margin-bottom:10px;">${esc(ref.pins?.[0]?.detail || ref.strength)}</div>
+            <div style="padding:6px 8px;border-radius:8px;background:${pillBg};font-size:10px;font-family:var(--font-mono);">
+              ${ref.steps} passos · ${esc(ref.avgTime)} · ${esc(ref.platform)}
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="${cls}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:10px;color:${muted};font-family:var(--font-mono)">PASSO 3 · RESULTADO</span>
+            <span style="font-size:10px;font-weight:600;color:${accent};font-family:var(--font-mono);">${scoreRef(ref)}/10</span>
+          </div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:5px;">${ref.darkPatterns?.length ? "Alerta: Dark Pattern" : "Padrão validado ✓"}</div>
+          <div style="font-size:10.5px;color:${muted};margin-bottom:10px;">${esc(ref.strength)}</div>
+          <div style="text-align:center;padding:6px;border-radius:8px;background:${accent};color:#fff;font-weight:600;font-size:10.5px;">Abrir pins &amp; rubrica →</div>
+        </div>`;
+    }
+
     function renderShot(shotType) {
       if (shotType === 'spotify_cancel') {
         return `
@@ -1483,7 +1576,13 @@
     // =========================================================================
     // 5. STATE
     // =========================================================================
+    
+    // Load user-created custom refs from localStorage ("Save from anywhere")
+    const savedCustomRefs = JSON.parse(localStorage.getItem("sinal_custom_refs_v3") || "[]");
+    savedCustomRefs.forEach((cr) => { if (!REFS.some((r) => r.id === cr.id)) REFS.unshift(cr); });
+
     const state = {
+      saveRefModalOpen: false,
       page: 'home', // home | explore | collections | mcp | radar | audit
       search: '',
       filterOpen: false,
@@ -1534,15 +1633,20 @@
       const saved = state.savedIds.includes(r.id);
       const sc = scoreRef(r);
       return `
-        <article class="ref-card" data-open-ref="${esc(r.id)}">
+        <article class="ref-card" data-open-ref="${esc(r.id)}" data-hover-ref="${esc(r.id)}">
           <div class="ref-stage ${r.stage}">
-            <span class="ref-badge-tl">${esc(r.player)} · <span class="mono">${sc}</span></span>
+            <span class="ref-badge-tl">${esc(r.player)} · <span class="mono">${sc}</span>${r.sourceUrl ? " · ↗" : ""}</span>
             <button class="ref-save-btn ${saved ? 'saved' : ''}" data-save-ref="${esc(r.id)}">${saved ? 'Salvo' : 'Salvar'}</button>
-            ${renderShot(r.shotType)}
+            <div class="shot-slot" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${renderShotStep(r, 0)}</div>
+            <div class="flow-scrubber">
+              <div class="flow-seg active"><div class="flow-seg-fill"></div></div>
+              <div class="flow-seg"><div class="flow-seg-fill"></div></div>
+              <div class="flow-seg"><div class="flow-seg-fill"></div></div>
+            </div>
           </div>
           <div class="ref-caption">${esc(r.caption)}</div>
           <div class="ref-meta-line">
-            <span>${esc(r.player)} · ${esc(r.journey)}</span>
+            <span>${esc(r.player)} · ${esc(r.journey)}${r.sourceCredit ? " · " + esc(r.sourceCredit) : ""}</span>
             <span class="mono">${r.steps} passos · ${sc}/10</span>
           </div>
         </article>`;
@@ -1831,7 +1935,7 @@
         Browse: 'Liste todas as minhas coleções no sinal.ux e diga quais padrões vencedores cada uma contém.'
       };
       const saved = REFS.filter((r) => state.savedIds.includes(r.id));
-      const mcpJson = JSON.stringify({ mcpServers: { 'sinal-ux': { url: 'https://sinal.ux/api/mcp/query', transport: 'http' } } }, null, 2);
+      const mcpJson = JSON.stringify({ mcpServers: { 'sinal-ux': { url: 'https://sinal.ux/api/mcp', transport: 'http' } } }, null, 2);
 
       return `
         <div class="container-narrow" style="padding: 64px 24px 48px;">
@@ -2270,7 +2374,145 @@
       bindPageEvents();
     }
 
+    
+    function renderSaveRefModal() {
+      const root = document.getElementById("modal-root");
+      if (!state.saveRefModalOpen) return;
+      root.innerHTML = `
+        <div class="modal-backdrop" id="save-ref-backdrop">
+          <form class="save-modal-card" id="save-ref-form">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <h2 style="margin:0;font-size:18px;font-weight:600;letter-spacing:-0.02em;">Salvar referência de qualquer lugar</h2>
+                <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px;">Cole um link ou suba um print/vídeo curto (.mp4/.webm) com crédito ao autor.</div>
+              </div>
+              <button type="button" id="close-save-ref" class="icon-btn">×</button>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">URL de origem (X, Mobbin, Dribbble, site — opcional)</label>
+              <input id="sr-url" type="url" placeholder="https://x.com/maker/status/... ou https://mobbin.com/..." style="width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">App / Player / Maker *</label>
+                <input id="sr-player" required placeholder="Ex: Nubank, Stripe, @maker" style="width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;" />
+              </div>
+              <div>
+                <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">Jornada *</label>
+                <select id="sr-journey" style="width:100%;height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;">
+                  ${JOURNEYS.map((j) => `<option value="${esc(j)}">${esc(j)}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">O que essa interface faz bem (ou dark pattern observado) *</label>
+              <textarea id="sr-caption" required rows="2" placeholder="Ex: Timeline transparente do trial com lembrete no Dia 5 e botão X visível..." style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-size:13px;"></textarea>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;">Print ou vídeo curto (PNG/JPG/WebP/MP4/WebM — opcional)</label>
+              <input id="sr-file" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" style="width:100%;font-size:12px;" />
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+              <button type="button" id="cancel-save-ref" class="pill-secondary">Cancelar</button>
+              <button type="submit" class="pill-primary">Salvar na coleção</button>
+            </div>
+          </form>
+        </div>`;
+
+      const close = () => { state.saveRefModalOpen = false; document.getElementById("modal-root").innerHTML = ""; };
+      document.getElementById("save-ref-backdrop").addEventListener("click", (e) => { if (e.target.id === "save-ref-backdrop") close(); });
+      document.getElementById("close-save-ref").addEventListener("click", close);
+      document.getElementById("cancel-save-ref").addEventListener("click", close);
+
+      let uploadedDataUrl = null, uploadedKind = null;
+      document.getElementById("sr-file").addEventListener("change", (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        uploadedKind = f.type.startsWith("video/") ? "video" : "image";
+        if (uploadedKind === "video") {
+          uploadedDataUrl = URL.createObjectURL(f);
+        } else {
+          const rd = new FileReader();
+          rd.onload = () => { uploadedDataUrl = rd.result; };
+          rd.readAsDataURL(f);
+        }
+      });
+
+      document.getElementById("save-ref-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const url = document.getElementById("sr-url").value.trim();
+        const player = document.getElementById("sr-player").value.trim();
+        const journey = document.getElementById("sr-journey").value;
+        const caption = document.getElementById("sr-caption").value.trim();
+        let credit = "";
+        try { if (url) credit = new URL(url).hostname.replace(/^www./, ""); } catch {}
+        const extracted = extractAtomic(player, journey, caption);
+        const newRef = {
+          id: "ref-" + Date.now(),
+          player,
+          region: "Custom",
+          platform: "iOS",
+          journey,
+          market: "Apps de Assinatura",
+          steps: Number(Object.values(extracted.attributes).find((v) => typeof v === "number") || 3),
+          avgTime: "15s",
+          stage: "stage-light",
+          shotType: journey === "Cancel Flow" ? "spotify_cancel" : journey === "Paywall" ? "blinkist_paywall" : "nubank_pix",
+          customMediaUrl: uploadedDataUrl,
+          customMediaKind: uploadedKind,
+          sourceUrl: url || null,
+          sourceCredit: credit || "Salvo por você",
+          caption,
+          strength: caption,
+          watchout: "Revise os atributos da rubrica no lightbox para validar.",
+          ocrText: caption,
+          attributes: extracted.attributes,
+          darkPatterns: extracted.darkPatterns,
+          pins: [{ id: "cp-1", n: 1, label: "Evidência salva", detail: caption, cat: extracted.darkPatterns.length ? "DARK_PATTERN" : "WINNING", x: 50, y: 50 }]
+        };
+        REFS.unshift(newRef);
+        state.savedIds = [newRef.id, ...state.savedIds];
+        if (uploadedKind !== "video") {
+          const prev = JSON.parse(localStorage.getItem("sinal_custom_refs_v3") || "[]");
+          localStorage.setItem("sinal_custom_refs_v3", JSON.stringify([newRef, ...prev].slice(0, 12)));
+        }
+        persist();
+        close();
+        state.page = "explore";
+        render();
+        toast(`Referência "${player}" salva na galeria e na coleção!`);
+      });
+    }
+
+    function bindHoverPlayCards() {
+      document.querySelectorAll("[data-hover-ref]").forEach((card) => {
+        let timer = null, step = 0;
+        const ref = REFS.find((r) => r.id === card.dataset.hoverRef);
+        if (!ref || ref.customMediaKind === "video") return;
+        const slot = card.querySelector(".shot-slot");
+        const segs = card.querySelectorAll(".flow-seg");
+        const setStep = (idx) => {
+          step = idx;
+          if (slot) slot.innerHTML = renderShotStep(ref, idx);
+          segs.forEach((sg, i) => {
+            sg.classList.toggle("done", i < idx);
+            sg.classList.toggle("active", i === idx);
+          });
+        };
+        card.addEventListener("mouseenter", () => {
+          card.classList.add("playing");
+          timer = setInterval(() => setStep((step + 1) % 3), 1250);
+        });
+        card.addEventListener("mouseleave", () => {
+          card.classList.remove("playing");
+          clearInterval(timer);
+          setStep(0);
+        });
+      });
+    }
+
     function bindPageEvents() {
+      bindHoverPlayCards();
       document.querySelectorAll('[data-page]').forEach((b) => b.addEventListener('click', () => {
         state.page = b.dataset.page;
         render();
@@ -2424,7 +2666,8 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && state.modalRefId) { state.modalRefId = null; renderModal(); return; }
+      if (e.key === 'Escape') { if (state.saveRefModalOpen) { state.saveRefModalOpen = false; document.getElementById('modal-root').innerHTML = ''; return; } if (state.modalRefId) { state.modalRefId = null; renderModal(); return; } }
+      if ((e.key === 'n' || e.key === 'N') && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) { e.preventDefault(); state.saveRefModalOpen = true; renderSaveRefModal(); return; }
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === '/') {
@@ -2437,6 +2680,29 @@
         render();
       }
     });
+
+    
+    document.getElementById("open-save-ref")?.addEventListener("click", () => {
+      state.saveRefModalOpen = true;
+      renderSaveRefModal();
+    });
+
+    // Animated hero search placeholder (just like marked.dev)
+    const HERO_HINTS = [
+      "Buscar por cancel flow com pausa...",
+      "Buscar por timeline de trial no paywall...",
+      "Comparar Spotify vs Duolingo em Cancel Flow",
+      "Buscar por pix com alerta anti-golpe...",
+      "Buscar por histograma de preço no filtro..."
+    ];
+    let hintIdx = 0;
+    setInterval(() => {
+      const el = document.getElementById("hero-search");
+      if (el && document.activeElement !== el && !el.value) {
+        hintIdx = (hintIdx + 1) % HERO_HINTS.length;
+        el.setAttribute("placeholder", HERO_HINTS[hintIdx]);
+      }
+    }, 3200);
 
     render();
   </script>
